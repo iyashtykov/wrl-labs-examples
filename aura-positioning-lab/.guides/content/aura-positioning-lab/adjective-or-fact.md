@@ -1,0 +1,1 @@
+"Innovative technology," "premium design," and "science-backed" are adjectives. A reason to believe names a number, a study, a person, or a verifiable detail from the site. If a sceptical client asked "says who?", your reason to believe should answer it.

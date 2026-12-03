@@ -1,0 +1,15 @@
+{
+  "id" : "fieldledger-faded",
+  "title" : "Fieldledger — draft, reasoning removed",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "page",
+    "chapter" : "examples",
+    "prototype_id" : "io.fieldledger-faded",
+    "leak_class" : "L2",
+    "type" : "worked-example",
+    "channel" : "world",
+    "vehicle" : "doc-prior-work",
+    "gate" : "ev.commit_sent"
+  }
+}

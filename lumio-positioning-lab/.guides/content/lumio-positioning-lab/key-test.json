@@ -1,0 +1,15 @@
+{
+  "id" : "key-test",
+  "title" : "The competitor test",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "card",
+    "chapter" : "tests",
+    "prototype_id" : "io.key-test",
+    "leak_class" : "L1",
+    "type" : "key-test",
+    "channel" : "aside",
+    "vehicle" : "aside-method-card",
+    "beat" : "method"
+  }
+}

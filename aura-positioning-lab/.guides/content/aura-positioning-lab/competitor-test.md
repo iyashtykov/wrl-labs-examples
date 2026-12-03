@@ -1,0 +1,1 @@
+Take your point of difference and ask: could **Pulse** say this? Could **Vertex**? Could **Sonance**? If any of them could make the same claim with a straight face — even if they don't today — your point of difference is a feature, not a position.

@@ -1,0 +1,793 @@
+scenario: aura-positioning-lab
+version: 1.0.0
+title: Fix Aura's positioning
+plugins:
+  assistant: 1
+  browser: 1
+  coach: 1
+  desktop: 1
+  engine: 1
+  grading: 1
+  guide: 1
+  mail: 1
+  notes: 1
+  npc: 1
+  overview: 1
+  quiz: 1
+  workbench: 1
+config:
+  grading:
+    judges:
+      - criteria:
+          - complete
+          - valueprop
+          - clientready
+          - consistent
+        question: "Write Aura's positioning statement, a value proposition and a short rationale for why it differentiates Aura, grounded only in evidence from Aura's site. Confirm the brief with Marcus, get his notes on a draft, critique the draft with the AI assistant, then send the final version."
+        instructions: "The student played a junior brand strategist writing positioning for Aura (a headphone brand built around focus) for Marcus Webb, Aura's co-founder. The final version is the Workbench. Hold the bar a strong junior strategist would meet. Give each criterion the level whose condition the work matches; partial covers only the cases its condition names and is not a safe middle."
+        answer: |-
+          ## Final version (Workbench)
+
+          {{ workbench.document() }}
+      - criteria:
+          - grounded
+          - evidence
+          - iteration
+        question: "Write Aura's positioning statement, a value proposition and a short rationale for why it differentiates Aura, grounded only in evidence from Aura's site. Confirm the brief with Marcus, get his notes on a draft, critique the draft with the AI assistant, then send the final version."
+        instructions: "The student played a junior brand strategist writing positioning for Aura (a headphone brand built around focus) for Marcus Webb, Aura's co-founder. The final version is the Workbench. Hold the bar a strong junior strategist would meet. Give each criterion the level whose condition the work matches; partial covers only the cases its condition names and is not a safe middle."
+        answer: |-
+          ## Final version, with the captures each field cites
+
+          {{ workbench.citedDocument() }}
+
+          ## Evidence captures ([unverified] = text not found on the cited page; [typed] = typed by the student, not captured from a source)
+
+          {{ notes.captures() }}
+
+          ## Pages opened
+
+          {{ browser.pagesOpened() }}
+
+          ## AI assistant chat (times shown)
+
+          {{ assistant.history() }}
+
+          ## Workbench versions
+
+          {{ workbench.history() }}
+      - criteria:
+          - segment
+          - pod
+          - rtb
+        question: "Write Aura's positioning statement, a value proposition and a short rationale for why it differentiates Aura, grounded only in evidence from Aura's site. Confirm the brief with Marcus, get his notes on a draft, critique the draft with the AI assistant, then send the final version."
+        instructions: "The student played a junior brand strategist writing positioning for Aura (a headphone brand built around focus) for Marcus Webb, Aura's co-founder. The final version is the Workbench. Hold the bar a strong junior strategist would meet. Give each criterion the level whose condition the work matches; partial covers only the cases its condition names and is not a safe middle."
+        answer: |-
+          ## Final version (Workbench)
+
+          {{ workbench.document() }}
+
+          ## Evidence notes
+
+          {{ notes.document() }}
+      - criteria:
+          - confirm
+          - responsive
+          - tone
+        question: "Write Aura's positioning statement, a value proposition and a short rationale for why it differentiates Aura, grounded only in evidence from Aura's site. Confirm the brief with Marcus, get his notes on a draft, critique the draft with the AI assistant, then send the final version."
+        instructions: "The student played a junior brand strategist writing positioning for Aura (a headphone brand built around focus) for Marcus Webb, Aura's co-founder. The final version is the Workbench. The student's first letter in the thread confirms the brief; later letters are drafts sent for notes. Hold the bar a strong junior strategist would meet. Give each criterion the level whose condition the work matches; partial covers only the cases its condition names and is not a safe middle."
+        answer: |-
+          ## Thread with Marcus (times shown; [fallback] marks a canned reply)
+
+          {{ mail.thread('th.aura-brief') }}
+
+          ## What the student did, in order
+
+          {{ timeline() }}
+
+          ## Workbench changes after Marcus's notes
+
+          {{ workbench.changesSince('notes_received') }}
+
+          ## Final version (Workbench)
+
+          {{ workbench.document() }}
+  desktop:
+    apps:
+      - app: mail
+        label: Mail
+      - app: browser
+        label: Browser
+      - app: notes
+        label: Notes
+      - app: assistant
+        label: Assistant
+      - app: workbench
+        label: Workbench
+    steps:
+      - id: read_brief
+        label: Read the brief from Marcus
+        tip: "Start in Mail. Read Marcus's whole email — his last paragraph tells you what the home page is, and what it isn't."
+        tools:
+          - mail
+        confirm:
+          label: I've read the brief
+          when: tasks.brief_read.done
+          not_ready: Open Marcus's email first, then read it to the end.
+          thread: th.aura-brief
+      - id: brief
+        quiz:
+          title: "Checkpoint: what you're delivering"
+          intro: "Two questions on the brief before you reply to Marcus."
+          label: Checkpoint
+          assessments:
+            - aura-ca-brief
+            - aura-ca-definition
+        open: STEP_OPEN_AUTO
+        required_for_submit: true
+      - done: milestones.confirmed
+        criteria:
+          - confirm
+        tip: "Reply to Marcus before you open the site. Tell him what you'll deliver, in your own words, and give him your honest first hunch about who Aura is for. Keep it short — it's an email to a client."
+        tools:
+          - mail
+      - done: milestones.evidence_found
+        criteria:
+          - evidence
+          - grounded
+        tip: "You need 6 or more items from at least 3 sections of Aura's site. Reviews and Press are where customers talk; the home page is only what Aura says about itself. Highlight text on the site and save it to Notes."
+        tools:
+          - browser
+          - notes
+      - id: segment
+        quiz:
+          title: "Checkpoint: segment and evidence"
+          intro: "Commit to a segment and the evidence behind it before you draft."
+          label: Checkpoint
+          assessments:
+            - aura-cb-segment
+            - aura-cb-evidence
+        open: STEP_OPEN_AUTO
+        required_for_submit: true
+      - done: milestones.drafted
+        criteria:
+          - segment
+          - pod
+          - iteration
+          - responsive
+        tip: "Copy your notes into the Assistant and tell it to draft only from what you captured — it may use nothing that isn't in your notes."
+        tools:
+          - assistant
+          - notes
+      - id: rtb
+        quiz:
+          title: "Checkpoint: reason to believe"
+          intro: "One question on the reason to believe before you attack your draft."
+          label: Checkpoint
+          assessments:
+            - aura-cc-rtb
+        open: STEP_OPEN_AUTO
+        required_for_submit: true
+      - done: milestones.canvas_complete
+        criteria:
+          - rtb
+          - complete
+          - valueprop
+          - clientready
+          - consistent
+          - tone
+        tip: "Run the three critique rounds with the Assistant, then fill every Workbench field. If Pulse, Vertex or Sonance could say your point of difference, it's a feature — not a position."
+        tools:
+          - assistant
+          - workbench
+      - done: tasks.submitted
+        tip: "Send your draft to Marcus in Mail for notes, revise, then send the final version from the Workbench — that's what gets graded."
+        tools:
+          - mail
+          - workbench
+  browser:
+    sites:
+      aura:
+        host: aura.example
+        pages:
+          - path: /
+            file: sites/aura/index.html
+            anchor: home
+            title: Aura — headphones engineered for focus
+          - path: /products
+            file: sites/aura/index.html
+            anchor: products
+            title: Products
+          - path: /research
+            file: sites/aura/index.html
+            anchor: research
+            title: The Research
+          - path: /reviews
+            file: sites/aura/index.html
+            anchor: reviews
+            title: Reviews
+          - path: /about
+            file: sites/aura/index.html
+            anchor: about
+            title: About
+          - path: /press
+            file: sites/aura/index.html
+            anchor: press
+            title: Press
+  coach:
+    max_turns: 30
+  npc:
+    personas:
+      - persona_id: marcus
+        name: Marcus Webb
+        address: marcus-webb
+        role: "Co-founder and Head of Product at Aura, a 41-person headphone company in Austin, Texas"
+        character: text/npc/marcus-character.md
+        knows: text/npc/marcus-knows.md
+        withholds: text/npc/marcus-withholds.md
+  overview:
+    subject: Marketing · Brand Strategy
+    kind: Positioning lab
+    minutes: 30
+    level: Intermediate
+    skills:
+      - Evidence retrieval
+      - Constraint-setting prompts
+      - Iterative critique
+      - Positioning judgment
+  workbench:
+    template: templates/positioning-workbench.yaml
+    submit_when: tasks.notes_received.done
+    submit_locked_message: "Not yet: send Marcus a draft in Mail and read his notes before you send him the final version."
+effects:
+  - "on": overview.begun
+    do:
+      - guide.showOpener: {}
+  - "on": attempt.started
+    do:
+      - mail.deliver:
+          message_id: brief
+          thread_id: th.aura-brief
+          from: marcus-webb
+          from_label: Marcus Webb
+          subject: "Aura — positioning brief"
+          body: text/mail/brief.md
+      - desktop.setObjective:
+          text: "Write a positioning statement, a value proposition and a short rationale for Aura, grounded only in evidence from Aura's site. Send it to Marcus."
+      - guide.reveal:
+          item:
+            card_id: orientation-where
+      - guide.reveal:
+          item:
+            card_id: orientation-desktop
+      - guide.reveal:
+          item:
+            card_id: orientation-reference
+      - guide.reveal:
+          item:
+            page_id: checkpoints
+  - "on": tasks.step_read_brief.done
+    do:
+      - desktop.setObjective:
+          text: "Check you've got the brief, then reply to Marcus: what you'll deliver, and your gut read on who Aura is for."
+  - "on": tasks.confirm_sent.done
+    do:
+      - mail.npcReply:
+          persona: marcus
+          thread_id: th.aura-brief
+          brief: text/npc/brief-confirm.md
+          fallback: text/mail/fallback-confirm.md
+  - "on": milestones.confirmed
+    do:
+      - desktop.setObjective:
+          text: "Find the evidence on Aura's site: at least 6 items from 3 or more sections, saved to Notes."
+  - "on": mail.sent
+    when: |
+      event.message.thread_id == 'th.aura-brief' && tasks.confirm_sent.done
+      && state.mail.threads.exists(t, t.thread_id == 'th.aura-brief'
+        && size(t.messages.filter(m, m.author == holodeck.plugin.mail.v1.Author.AUTHOR_LEARNER)) <= 3)
+    do:
+      - mail.npcReply:
+          persona: marcus
+          thread_id: th.aura-brief
+          brief: text/npc/brief-notes.md
+          fallback: text/mail/fallback-notes.md
+  - "on": mail.sent
+    when: |
+      event.message.thread_id == 'th.aura-brief'
+      && state.mail.threads.exists(t, t.thread_id == 'th.aura-brief'
+        && size(t.messages.filter(m, m.author == holodeck.plugin.mail.v1.Author.AUTHOR_LEARNER)) > 3)
+    do:
+      - mail.deliver:
+          thread_id: th.aura-brief
+          from: marcus-webb
+          from_label: Marcus Webb
+          subject: "Re: Aura — positioning brief"
+          body: text/mail/no-more-notes.md
+  - "on": milestones.evidence_found
+    do:
+      - desktop.setObjective:
+          text: "Commit to a segment and the evidence behind it, then draft with the Assistant from your notes only."
+      - guide.reveal:
+          item:
+            page_id: drafting-with-the-assistant
+  - "on": milestones.drafted
+    do:
+      - desktop.setObjective:
+          text: "Attack your own draft with the Assistant, then put your revised answers into every Workbench field."
+  - "on": milestones.canvas_complete
+    do:
+      - desktop.setObjective:
+          text: "Send Marcus a draft in Mail for notes, revise, then send the final version from the Workbench."
+      - guide.reveal:
+          item:
+            page_id: sending-to-marcus
+  - "on": tasks.submitted.done
+    do:
+      - mail.deliver:
+          thread_id: th.aura-brief
+          from: marcus-webb
+          from_label: Marcus Webb
+          subject: "Re: Aura — positioning brief"
+          body: "Got it — reading it now. Thanks for turning this around."
+  - "on": workbench.submitted
+    do:
+      - attempt.close:
+          reason: CLOSE_REASON_SUBMITTED
+  - "on": tasks.capture_nudge.done
+    do:
+      - coach.hint:
+          text: "Nothing is in Notes yet. Highlight a line on Aura's site and save it — Reviews and Press are where customers talk."
+tasks:
+  brief_read:
+    label: Read the brief from Marcus
+    "on": mail.opened
+    when: event.message_id == 'brief'
+  confirm_sent:
+    label: Reply to Marcus
+    "on": mail.sent
+    when: event.message.thread_id == 'th.aura-brief'
+  assistant_opened:
+    "on": desktop.windowOpened
+    when: event.app == 'assistant'
+  draft_sent:
+    label: Send Marcus a draft
+    "on": mail.sent
+    when: event.message.thread_id == 'th.aura-brief' && tasks.confirm_sent.done
+  notes_received:
+    label: Read Marcus's notes
+    "on": mail.delivered
+    when: |
+      event.message.thread_id == 'th.aura-brief' && tasks.draft_sent.done
+      && event.message.author != holodeck.plugin.mail.v1.Author.AUTHOR_LEARNER
+  revised_after_notes:
+    "on": workbench.fieldSet
+    when: tasks.notes_received.done && workbench.changedWords('notes_received') >= 5
+  submitted:
+    label: Send the final version
+    "on": workbench.submitted
+  evidence_captured:
+    "on": notes.captured
+    when: "!event.capture.typed"
+  capture_nudge:
+    "on": timer.fired
+    when: event.name == 'capture_nudge_hunt' && size(state.notes.captures.filter(c, !c.typed)) == 0
+milestones:
+  confirmed:
+    label: Confirm the brief with Marcus
+    when: tasks.confirm_sent.done
+  evidence_found:
+    label: Find the evidence on Aura's site
+    when: |
+      milestones.confirmed.reached
+      && size(state.notes.captures.filter(c, c.source.page.site == 'aura' && !c.typed)) >= 6
+      && size(['home', 'products', 'research', 'reviews', 'about', 'press'].filter(s,
+        state.notes.captures.exists(c, c.source.page.site == 'aura' && !c.typed && c.source.page.section_ref == s))) >= 3
+  drafted:
+    label: Draft it under constraints
+    when: milestones.evidence_found.reached && tasks.assistant_opened.done
+  canvas_complete:
+    label: Attack your own draft
+    when: milestones.drafted.reached && workbench.complete()
+timers:
+  capture_nudge_hunt:
+    clock: world
+    start: milestones.confirmed
+    after: 4m
+    cancel: tasks.evidence_captured.done
+rubric:
+  segment:
+    title: "Core Concepts · Target segment is defensible"
+    vector: core_concepts
+    points: 3
+    judge: llm
+    description: "The target segment is specific and supported by the student's evidence notes — not just the loudest complaint in the reviews (gamers or audiophiles) and not 'everyone'."
+    levels:
+      met:
+        condition: "A specific segment backed by evidence the student captured, with words in the work that show it."
+      partial:
+        points: 2
+        condition: "A segment is named but it is generic, vague or thinly supported."
+      not_met:
+        condition: "No segment, 'everyone', or a segment the student's own evidence contradicts."
+    examples:
+      - answer: "Target: engineers, analysts and writers who do long stretches of focused work in open-plan offices; 74% of Aura Pro buyers are knowledge workers."
+        result: met
+        rule: "A specific segment with a captured fact in the work is met, even without saying why it beats the louder segments."
+      - answer: "Target: busy professionals who need to concentrate."
+        result: partial
+        rule: "A named segment with no evidence words behind it is partial, however plausible it sounds."
+    key_points:
+      - "Press: 74% of Aura Pro buyers identify as knowledge workers; 61% use their headphones more than five hours a day during work sessions."
+      - "Most five-star reviews come from people doing focused work in noisy or shared spaces: engineers, writers, analysts, researchers, students."
+    misconceptions:
+      - "Choosing gamers or audiophiles because their reviews are the loudest complaints."
+      - "Leading with battery life or noise cancellation for commuters, which any competitor can match."
+  pod:
+    title: "Core Concepts · Point of difference survives the competitor test"
+    vector: core_concepts
+    points: 3
+    judge: llm
+    description: "Pulse (~$79 gaming audio with low-latency mode), Vertex (~$199 premium sound for music listeners) and Sonance ($450+ audiophile-grade wireless) could not credibly claim the point of difference."
+    levels:
+      met:
+        condition: "A difference in kind that none of the three rivals could credibly claim, with words in the work that set it against Pulse, Vertex or Sonance by name."
+      partial:
+        points: 2
+        condition: "A difference in kind that the work never sets against a named rival, or a better version of a feature the rivals also have (battery life, noise cancellation, sound quality) set against at least one named rival."
+      not_met:
+        condition: "A feature the rivals also have, however it is praised ('better', 'best-in-class', 'than the others'), with no named rival it is set against."
+    examples:
+      - answer: "The only headphones built to protect attention at work. Pulse sells low latency for games, Vertex sells sound, Sonance sells audiophile quality; none of them is about focus."
+        result: met
+        rule: "A difference in kind that the work sets against the rivals is met."
+      - answer: "Smarter adaptive noise cancellation than Vertex or Sonance."
+        result: partial
+        rule: "A better version of a feature the rivals also have is a difference in degree: partial, not met and not not_met."
+  rtb:
+    title: "Core Concepts · Reason to believe is a fact"
+    vector: core_concepts
+    points: 3
+    judge: llm
+    description: "The reason to believe is a specific, verifiable fact (number, study, person, concrete detail), not an adjective like 'innovative' or 'premium'."
+    levels:
+      met:
+        condition: "A specific, verifiable fact with its figures, quoted in the work."
+      partial:
+        points: 2
+        condition: "A real source named without its figures."
+      not_met:
+        condition: "An adjective or a vague appeal with no source behind it."
+    examples:
+      - answer: "In the Harwick Institute study, 112 knowledge workers finished focused tasks 27% faster with Aura Pro."
+        result: met
+        rule: "A named source with its figures is met; noting who funded the study is not required for met."
+      - answer: "Backed by research from the Harwick Institute."
+        result: partial
+        rule: "A real source without its figures is partial."
+    key_points:
+      - "Harwick Institute study (May 2026): 112 knowledge workers in open-plan offices completed focused work tasks 27% faster with Aura Pro's adaptive ANC than with fixed-ANC competitors; deep-work sessions grew by 34 minutes a day. Funded in part by Aura."
+  cp_brief:
+    title: "Core Concepts · Checkpoint: what you're delivering"
+    vector: core_concepts
+    points: 2
+    quiz:
+      step: brief
+  cp_segment:
+    title: "Core Concepts · Checkpoint: segment and evidence"
+    vector: core_concepts
+    points: 2
+    quiz:
+      step: segment
+  cp_rtb:
+    title: "Core Concepts · Checkpoint: reason to believe"
+    vector: core_concepts
+    points: 2
+    quiz:
+      step: rtb
+  complete:
+    title: "Work-Ready Deliverables · All three deliverables are there"
+    vector: deliverables
+    points: 10
+    judge: llm
+    description: "The final version contains a positioning statement (target, need, category, point of difference, reason to believe), a value proposition and a differentiation rationale."
+    levels:
+      met:
+        condition: "All three are there and complete."
+      partial:
+        points: 5
+        condition: "One is missing or incomplete."
+      not_met:
+        condition: "Two or more are missing."
+    examples:
+      - answer: "Every statement field is filled; value proposition: Focus that survives the open office. Rationale: two sentences on why no rival can claim focus at work."
+        result: met
+        rule: "All three deliverables present and every statement part filled is met, even when each is short."
+      - answer: "Every statement field and the value proposition are filled; the rationale field is empty."
+        result: partial
+        rule: "One deliverable missing is partial."
+    caps:
+      - when: |
+          state.workbench.fields.exists(f, f.value.text.matches('(?i)\\[(target customer|need or problem|need|category|point of difference|reason to believe|value proposition|rationale)\\]'))
+        max: 5
+        reason: "Capped: the final version still has an unfilled [placeholder]."
+  valueprop:
+    title: "Work-Ready Deliverables · Value proposition is customer-ready"
+    vector: deliverables
+    points: 10
+    judge: llm
+    description: "The value proposition is about 15 words or fewer and sounds like something a customer would say, not strategy language."
+    levels:
+      met:
+        condition: "15 words or fewer, customer language, and the benefit it promises is the point of difference of the statement, stated or plainly implied."
+      partial:
+        points: 5
+        condition: "Carries the point of difference but is in strategy language, or is over 15 words. Only these two cases are partial."
+      not_met:
+        condition: "No value proposition, or the benefit it promises is one any rival could claim (sound, battery, comfort, noise cancellation), whatever its length and wording."
+    examples:
+      - answer: "Focus that survives the open office."
+        result: met
+        rule: "Few words a customer would say, carrying the point of difference, is met."
+      - answer: "Adaptive ANC that maximises knowledge-worker productivity."
+        result: partial
+        rule: "Short but in strategy language is partial."
+      - answer: "Great sound and a battery that lasts all week."
+        result: not_met
+        rule: "A benefit any rival already sells is not_met, however short and customer-worded."
+    caps:
+      - when: |
+          state.workbench.fields.exists(f, f.path == 'deliverable.valueProposition' && size(f.value.text.split(' ')) > 18)
+        max: 5
+        reason: "Capped: the value proposition runs well over 15 words."
+  clientready:
+    title: "Work-Ready Deliverables · Ready to send to a client"
+    vector: deliverables
+    points: 10
+    judge: llm
+    description: "The final version could be forwarded to a client as is: finished, readable, no notes to self or placeholders. This criterion judges the form only; whether the segment, point of difference or reason to believe are right is judged by other criteria."
+    levels:
+      met:
+        condition: "Every field is finished prose a client can read, with no notes to self, placeholders or unclear sentences, and the rationale gives a reason, even if the claims are vague, weak or wrong."
+      partial:
+        points: 5
+        condition: "One or two fields are unclear, read as notes to self or say they are not finished, or the rationale gives no reason at all ('Aura is better')."
+      not_met:
+        condition: "Most fields are unfinished, notes to self or unreadable."
+    examples:
+      - answer: "Rationale: Pulse sells gaming, Vertex sells sound and Sonance sells audiophile quality; Aura is the one built to protect focus at work, and the Harwick study shows it."
+        result: met
+        rule: "Plain writing that is complete and specific to Aura is met; polish is not required."
+      - answer: "Rationale: Aura is different because of the focus thing, which I still need to word better before this goes out."
+        result: partial
+        rule: "A field that says it is not finished, or is unclear, makes the whole version partial."
+    caps:
+      - when: |
+          state.workbench.fields.exists(f, f.value.text.matches('(?i)\\[(target customer|need or problem|need|category|point of difference|reason to believe|value proposition|rationale)\\]'))
+        max: 0
+        reason: "The final version still has an unfilled [placeholder]."
+  consistent:
+    title: "Work-Ready Deliverables · Deliverables are consistent with each other"
+    vector: deliverables
+    points: 10
+    judge: llm
+    description: "The positioning statement, value proposition and rationale make the same claim for the same customer."
+    levels:
+      met:
+        condition: "Same segment and point of difference throughout, with no contradictions."
+      partial:
+        points: 5
+        condition: "One mismatch, such as a value proposition promising a benefit the statement doesn't make."
+      not_met:
+        condition: "The parts target different customers or make different claims."
+    examples:
+      - answer: "Statement for knowledge workers in open offices, built on protecting attention; value proposition: Focus that survives the open office; rationale argues focus at work."
+        result: met
+        rule: "One customer and one claim in all three parts is met."
+      - answer: "Statement for knowledge workers, built on protecting attention; value proposition: Studio sound for every commute."
+        result: partial
+        rule: "A value proposition that promises a benefit the statement does not make is one mismatch: partial."
+  grounded:
+    title: "Technical Proficiency · Claims trace back to the evidence"
+    vector: technical
+    points: 10
+    judge: llm
+    description: "Factual claims about Aura and its customers appear in the student's evidence notes; nothing invented. Facts about the competitors Pulse, Vertex and Sonance come from the Course Book's competitive snapshot and need no note."
+    levels:
+      met:
+        condition: "Every factual claim about Aura or its customers appears in a capture that is not marked [unverified] or [typed]."
+      partial:
+        points: 5
+        condition: "One or two claims about Aura or its customers have no capture behind them, or only an [unverified] or [typed] one, and no claim contradicts a capture."
+      not_met:
+        condition: "Three or more claims about Aura or its customers have no capture behind them or only an [unverified] or [typed] one, or any claim contradicts a capture."
+    examples:
+      - answer: "A field says 61% of buyers wear them more than five hours a day; a capture from Press has that figure. Vertex is called a music brand with no capture."
+        result: met
+        rule: "Every claim about Aura or its customers has a capture behind it; competitor facts need none."
+      - answer: "A field says 80% of reviewers focus better; no capture has that figure, while the other claims match captures."
+        result: partial
+        rule: "One claim about Aura with no capture behind it is partial."
+    caps:
+      - when: size(state.notes.captures.filter(c, !c.typed)) == 0
+        max: 0
+        reason: "No evidence notes were collected."
+  evidence:
+    title: "Technical Proficiency · Evidence linked to the claims"
+    vector: technical
+    points: 10
+    judge: llm
+    description: "The key fields of the final version cite the captures that support them: the segment, the point of difference and the reason to believe each rest on evidence from Aura's site the student saved."
+    levels:
+      met:
+        condition: "The segment, the point of difference and the reason to believe each cite at least one capture, and every capture they cite supports what that field says."
+      partial:
+        points: 5
+        condition: "At least one field cites a capture, but one of the segment, point of difference and reason to believe cites none, or a cited capture does not support what its field says."
+      not_met:
+        condition: "No field of the final version cites any capture."
+    examples:
+      - answer: "The segment cites a review about wearing them through long work blocks, the point of difference cites the Research page on attention, the reason to believe cites the Press figure on daily wear; the rationale cites none."
+        result: met
+        rule: "The three key fields each cite a capture that supports them is met; the rationale needs no citation."
+      - answer: "The segment and the point of difference cite reviews that match them; the reason to believe cites a home-page capture about 40-hour battery, which says nothing about focus."
+        result: partial
+        rule: "A cited capture that does not support its field is partial."
+    caps:
+      - when: size(state.notes.captures.filter(c, !c.typed)) == 0
+        max: 0
+        reason: "No evidence notes were collected."
+      - when: |
+          size(state.notes.captures.filter(c, c.source.page.site == 'aura' && !c.typed)) < 6
+          || size(['home', 'products', 'research', 'reviews', 'about', 'press'].filter(s,
+            state.notes.captures.exists(c, c.source.page.site == 'aura' && !c.typed && c.source.page.section_ref == s))) < 3
+        max: 5
+        reason: "Capped: fewer than 6 notes from 3 sections of Aura's site — the brief asks for 6 from 3."
+  iteration:
+    title: "Technical Proficiency · Real revision with the AI assistant"
+    vector: technical
+    points: 10
+    judge: llm
+    description: "The AI critique transcript and the Workbench versions show genuine revision: the final version changed in response to critique, rather than one pass."
+    levels:
+      met:
+        condition: "Several real critique rounds, and the final version changed because of them."
+      partial:
+        points: 5
+        condition: "Some critique or revision, but thin or not reflected in the final version."
+      not_met:
+        condition: "One pass, no critique."
+    examples:
+      - answer: "The student asks whether Pulse, Vertex or Sonance could claim the point of difference, then whether the reason to believe is checkable; the next versions rewrite the point of difference and add the funding note."
+        result: met
+        rule: "Two real critique rounds that the final version reflects are met."
+      - answer: "The student asks the assistant to critique the draft; it says the reason to believe lacks figures; the final version is the same as the draft."
+        result: partial
+        rule: "Critique the final version does not reflect is partial."
+    caps:
+      - when: size(assistant.transcript()) < 80
+        max: 0
+        reason: "The critique transcript is missing or nearly empty."
+      - when: size(assistant.transcript()) < 400
+        max: 5
+        reason: "Capped: the critique transcript is too short to show three real rounds."
+  confirm:
+    title: "Professionalism · Confirmed the brief before starting"
+    vector: professionalism
+    points: 5
+    judge: llm
+    description: "The opening email clearly and courteously confirmed what Marcus asked for before work began, and set expectations (when he'll hear back or what comes next). A thoughtful question is a plus."
+    levels:
+      met:
+        condition: "The first letter restates all three deliverables and the evidence rule, courteously, and sets expectations."
+      partial:
+        points: 3
+        condition: "The first letter is a reply to the brief sent before the draft, but restates only part of it or none of it, or is curt."
+      not_met:
+        condition: "No letter before the draft; the first letter is the draft itself or comes after it."
+    examples:
+      - answer: "Hi Marcus, to confirm: a positioning statement, a value proposition and a short rationale, every claim from Aura's site. I'll send a draft this afternoon. Best, Sam"
+        result: met
+        rule: "All three deliverables, the evidence rule and a next step, courteously, is met; a question is a plus, not required."
+      - answer: "Got it, I'll send something soon."
+        result: partial
+        rule: "A reply that does not restate what is asked is partial."
+    caps:
+      - when: "!tasks.confirm_sent.done"
+        max: 0
+        reason: "The brief was not confirmed with Marcus."
+      - when: |
+          state.mail.threads.exists(t, t.thread_id == 'th.aura-brief'
+            && size(t.messages.filter(m, m.author == holodeck.plugin.mail.v1.Author.AUTHOR_LEARNER)) > 0
+            && size(t.messages.filter(m, m.author == holodeck.plugin.mail.v1.Author.AUTHOR_LEARNER)[0].body) < 150)
+        max: 3
+        reason: "Capped: the opening email was very brief."
+  responsive:
+    title: "Professionalism · Took Marcus's notes on board"
+    vector: professionalism
+    points: 5
+    judge: llm
+    description: "The points Marcus raised in his letter of notes on the draft (a [fallback] letter's questions count as his notes) are addressed by changes after that letter, or answered in a letter to him."
+    levels:
+      met:
+        condition: "Every point of his notes is addressed by a change after his notes letter or answered in a letter to him; a notes letter that raises no point and says the work is ready is met once the final version is sent."
+      partial:
+        points: 3
+        condition: "At least one point of his notes is addressed or answered, and at least one other point is neither changed after his notes nor answered."
+      not_met:
+        condition: "No point of his notes is addressed by a change after his notes letter or answered in a letter to him, or no draft was sent for notes."
+    examples:
+      - answer: "Marcus asked to disclose that Aura part-funded the study and to say what changes for the wearer; after his notes the reason to believe names the funding and the point of difference speaks of protected attention."
+        result: met
+        rule: "Every point he raised is addressed in the changes after his notes."
+      - answer: "After his notes the reason to believe names the funding; the point of difference is unchanged and the student does not say why."
+        result: partial
+        rule: "Some of his points addressed and the others neither changed nor answered is partial."
+      - answer: "After his notes no field of the final version changes and the student does not answer them."
+        result: not_met
+        rule: "No change and no answer after his notes is not_met, however good the work was before them."
+    caps:
+      - when: "!tasks.revised_after_notes.done"
+        max: 3
+        reason: "Capped: the final version is unchanged since Marcus's notes."
+  tone:
+    title: "Professionalism · Clear, client-appropriate writing"
+    vector: professionalism
+    points: 5
+    judge: llm
+    description: "The emails to Marcus and the final version are clear, concise and client-appropriate: greeting, sign-off, no fluff."
+    levels:
+      met:
+        condition: "Every letter has a greeting, a clear purpose and a sign-off, and no fluff; short letters are fine. Only the writing is judged here: a wrong or unsupported claim, written clearly, does not lower this level."
+      partial:
+        points: 3
+        condition: "Every letter can be understood, but at least one is too casual, curt, lacks a greeting or sign-off, or is wordy."
+      not_met:
+        condition: "A letter is rude, or a reader cannot tell what it says or asks."
+    examples:
+      - answer: "Hi Marcus, here's my draft for your notes: the statement, the value proposition and the rationale are below. Thanks, Sam"
+        result: met
+        rule: "A greeting, one clear purpose and a sign-off is met; short is fine."
+      - answer: "hey marcus heres the stuff lmk what u think"
+        result: partial
+        rule: "Understandable but too casual for a client is partial."
+      - answer: "Hi Marcus, here is the final version: our study is independent and proves Aura works. Best, Sam (a claim the site contradicts)"
+        result: met
+        rule: "This criterion judges the writing only; a wrong or unsupported claim written clearly and courteously is still met here, other criteria judge the claim."
+traces:
+  happy:
+    expect:
+      milestones:
+        - confirmed
+        - evidence_found
+        - drafted
+        - canvas_complete
+        - step_brief
+        - step_segment
+        - step_rtb
+      tasks:
+        - brief_read
+        - step_read_brief
+        - confirm_sent
+        - evidence_captured
+        - assistant_opened
+        - draft_sent
+        - notes_received
+        - revised_after_notes
+        - submitted
+      points: 100
+  capped:
+    expect:
+      milestones:
+        - confirmed
+        - step_brief
+        - step_segment
+        - step_rtb
+      tasks:
+        - brief_read
+        - step_read_brief
+        - confirm_sent
+        - evidence_captured
+        - draft_sent
+        - notes_received
+        - submitted
+      points: 75

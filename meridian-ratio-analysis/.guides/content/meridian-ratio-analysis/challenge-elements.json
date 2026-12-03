@@ -1,0 +1,16 @@
+{
+  "id" : "challenge-elements",
+  "title" : "What a good prompt has",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "card",
+    "chapter" : "method",
+    "prototype_id" : "io.challenge-elements",
+    "leak_class" : "L0",
+    "type" : "technique-tip",
+    "channel" : "aside",
+    "vehicle" : "aside-method-card",
+    "beat" : "challenge",
+    "order" : 2
+  }
+}

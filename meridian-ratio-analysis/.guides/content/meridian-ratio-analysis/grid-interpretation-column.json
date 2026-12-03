@@ -1,0 +1,16 @@
+{
+  "id" : "grid-interpretation-column",
+  "title" : "What the pattern means",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "card",
+    "chapter" : "method",
+    "prototype_id" : "io.grid-interpretation-column",
+    "leak_class" : "L0",
+    "type" : "technique-tip",
+    "channel" : "aside",
+    "vehicle" : "aside-method-card",
+    "beat" : "grid",
+    "order" : 2
+  }
+}

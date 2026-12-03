@@ -1,0 +1,15 @@
+{
+  "id" : "about-this-lab",
+  "title" : "About this lab",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "page",
+    "chapter" : "orientation",
+    "prototype_id" : "io.about-this-lab",
+    "leak_class" : "L0",
+    "type" : "objectives",
+    "channel" : "console",
+    "vehicle" : "console-help",
+    "beat" : "arrive"
+  }
+}

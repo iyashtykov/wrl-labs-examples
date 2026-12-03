@@ -1,0 +1,80 @@
+sections:
+  - key: interpretation
+    label: Interpretation
+    fields:
+      - key: liquidityNote
+        label: What the liquidity family means
+        helper: One sentence. What the pattern means for these companies -- not a restatement of the numbers in the Sheet.
+        required: true
+        max_words: 40
+      - key: profitabilityNote
+        label: What the profitability family means
+        helper: One sentence.
+        required: true
+        max_words: 40
+      - key: leverageNote
+        label: What the leverage family means
+        helper: One sentence.
+        required: true
+        max_words: 40
+      - key: efficiencyNote
+        label: What the efficiency family means
+        helper: One sentence.
+        required: true
+        max_words: 40
+  - key: earnings_quality
+    label: Earnings quality
+    fields:
+      - key: earningsQualityNote
+        label: What this changes about the comparison
+        helper: "Name the footnote, state the adjusted margin from the Sheet's earnings-quality row, and say which candidate's ranking moves as a result."
+        required: true
+        max_words: 60
+  - key: pressure_test
+    label: AI pressure test
+    fields:
+      - key: challengePrompt
+        label: Your challenge prompt
+        helper: "The exact prompt you gave the Assistant -- asking it to argue the strongest case for each company in turn, using only your computed grid."
+        required: true
+        max_words: 150
+      - key: aiResponse
+        label: The Assistant's response
+        helper: "Paste the full response, all three arguments."
+        required: true
+        max_words: 400
+  - key: reconciliation
+    label: Reconciliation
+    fields:
+      - key: rulingOne
+        label: Argument 1 — ruling
+        helper: "Rule it in or out, and cite the specific figure that decides it."
+        required: true
+        max_words: 60
+      - key: rulingTwo
+        label: Argument 2 — ruling
+        helper: "Rule it in or out, and cite the specific figure that decides it."
+        required: true
+        max_words: 60
+      - key: rulingThree
+        label: Argument 3 — ruling
+        helper: "Rule it in or out, and cite the specific figure that decides it."
+        required: true
+        max_words: 60
+      - key: revisedRecommendation
+        label: Revised recommendation
+        helper: Reaffirm your recommendation or say what shifted and why.
+        required: true
+        max_words: 60
+  - key: memo
+    label: Recommendation memo
+    fields:
+      - key: memo
+        label: Memo to Sarah Chen
+        helper: 150–200 words. Name one company in the first sentence. Name both rejected companies with a ratio value each. Name the tension between Kestrel's profitability and its liquidity/leverage position.
+        required: true
+        max_words: 200
+        requires_evidence: true
+preview: "Interpretation notes, the earnings-quality catch, the AI pressure test, the reconciliation, and the memo -- the reasoning half of the engagement. The ratio grid itself is built in the Sheet, not here."
+submit_label: Send to Sarah Chen
+evidence_linking: true

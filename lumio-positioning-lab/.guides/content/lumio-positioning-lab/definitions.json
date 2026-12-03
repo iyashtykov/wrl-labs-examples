@@ -1,0 +1,15 @@
+{
+  "id" : "definitions",
+  "title" : "Positioning terms",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "page",
+    "chapter" : "glossary",
+    "prototype_id" : "io.definitions",
+    "leak_class" : "L0",
+    "type" : "definition",
+    "channel" : "aside",
+    "vehicle" : "aside-glossary",
+    "beat" : "method"
+  }
+}

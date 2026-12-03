@@ -1,0 +1,10 @@
+{
+  "id" : "about-this-lab",
+  "title" : "About this lab",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "page",
+    "chapter" : "orientation",
+    "leak_class" : "L0"
+  }
+}

@@ -1,0 +1,1 @@
+Everything in the Course Book — the framework, the competitive snapshot, Aura's brand basics — is available from the start. The Lab Guide, top left, tracks your objectives, and three short checkpoints wait for you along the way. The Coach in the bottom corner gives you a nudge at each step.

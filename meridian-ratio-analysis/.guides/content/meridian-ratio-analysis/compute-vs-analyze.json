@@ -1,0 +1,16 @@
+{
+  "id" : "compute-vs-analyze",
+  "title" : "Computing vs. analyzing",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "page",
+    "chapter" : "concepts",
+    "prototype_id" : "io.compute-vs-analyze",
+    "leak_class" : "L0",
+    "type" : "discrimination-pair",
+    "channel" : "aside",
+    "vehicle" : "aside-glossary",
+    "beat" : "method",
+    "order" : 2
+  }
+}

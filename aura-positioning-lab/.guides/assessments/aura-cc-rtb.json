@@ -1,0 +1,22 @@
+{
+  "type": "multiple-choice",
+  "taskId": "aura-cc-rtb",
+  "source": {
+    "name": "Reason to believe",
+    "showName": true,
+    "instructions": "Which of these is a genuine reason to believe?",
+    "guidance": "A reason to believe names a number, a study, a person, or a verifiable detail. If it could be printed on any headphone's box, it isn't one.",
+    "showGuidanceAfterResponseOption": { "type": "Attempts", "passedFrom": 2 },
+    "showExpectedAnswerOption": { "type": "Never" },
+    "points": 1,
+    "maxAttemptsCount": 0,
+    "multipleResponse": false,
+    "isRandomized": false,
+    "answers": [
+      { "_id": "a", "correct": false, "answer": "Aura uses innovative, science-backed noise cancellation technology." },
+      { "_id": "b", "correct": false, "answer": "Aura is the best headphone for people who need to focus at work." },
+      { "_id": "c", "correct": true, "answer": "In the Harwick Institute study, 112 knowledge workers completed tasks 27% faster using Aura's adaptive ANC." },
+      { "_id": "d", "correct": false, "answer": "Aura headphones have a 40-hour battery life." }
+    ]
+  }
+}

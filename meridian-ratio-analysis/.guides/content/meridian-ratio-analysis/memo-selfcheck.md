@@ -1,0 +1,4 @@
+- One company named plainly — no hedging
+- Each rejection tied to a specific ratio value
+- The profitability-vs-risk tension named explicitly
+- 150-200 words, every claim traceable

@@ -1,0 +1,4 @@
+- Do liquidity ratios agree or diverge?
+- Which margins are sensitive to how a company is funded?
+- Can leverage survive a bad quarter?
+- If margins look strong, what else should you check first?

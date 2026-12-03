@@ -1,0 +1,1 @@
+"40-hour battery," "noise cancellation," and "Bluetooth 5.3" are features. Every headphone in the category has them. A position is something only Aura can back up — usually found where its customers explain why they paid more.

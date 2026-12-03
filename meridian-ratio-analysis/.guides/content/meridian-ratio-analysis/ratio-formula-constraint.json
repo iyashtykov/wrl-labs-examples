@@ -1,0 +1,16 @@
+{
+  "id" : "ratio-formula-constraint",
+  "title" : "No hard-coded numbers",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "page",
+    "chapter" : "tests",
+    "prototype_id" : "io.ratio-formula-constraint",
+    "leak_class" : "L0",
+    "type" : "key-test",
+    "channel" : "aside",
+    "vehicle" : "aside-mechanics",
+    "beat" : "method",
+    "order" : 1
+  }
+}

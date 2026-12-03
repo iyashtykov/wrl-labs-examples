@@ -1,0 +1,16 @@
+{
+  "id" : "orientation-where",
+  "title" : "Where you are",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "card",
+    "chapter" : "orientation",
+    "prototype_id" : "io.orientation-where",
+    "leak_class" : "L0",
+    "type" : "orientation-opener",
+    "channel" : "aside",
+    "vehicle" : "aside-orientation",
+    "beat" : "arrive",
+    "order" : 1
+  }
+}

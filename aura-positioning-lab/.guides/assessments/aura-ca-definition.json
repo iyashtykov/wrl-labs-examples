@@ -1,0 +1,22 @@
+{
+  "type": "multiple-choice",
+  "taskId": "aura-ca-definition",
+  "source": {
+    "name": "What a positioning statement is",
+    "showName": true,
+    "instructions": "Which of these best describes a positioning statement?",
+    "guidance": "A positioning statement is internal strategy, the five slots of the framework; everything customer-facing comes out of it. The Course Book's framework chapter has the definition.",
+    "showGuidanceAfterResponseOption": { "type": "Attempts", "passedFrom": 2 },
+    "showExpectedAnswerOption": { "type": "Never" },
+    "points": 1,
+    "maxAttemptsCount": 0,
+    "multipleResponse": false,
+    "isRandomized": false,
+    "answers": [
+      { "_id": "a", "correct": false, "answer": "A customer-facing slogan that goes on the website." },
+      { "_id": "b", "correct": true, "answer": "An internal statement of who the brand is for, what they need, what it competes with, what makes it different, and why that's believable." },
+      { "_id": "c", "correct": false, "answer": "A comparison of product features against competitors." },
+      { "_id": "d", "correct": false, "answer": "A summary of the company's mission and values." }
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian analyst handbook</title>
+<style>
+:root { color-scheme: light; --ink:#1b1d22; --muted:#5b6270; --bg:#fbfaf7; --card:#ffffff;
+  --line:#e4e1d8; --accent:#3a5a48; --accent-ink:#1f3a2c; --warm:#eef2ea; --cool:#e8eef4; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--ink); background: var(--bg); line-height:1.55; }
+a { color: var(--accent-ink); }
+header.site { background: linear-gradient(120deg, var(--warm), var(--cool)); border-bottom: 1px solid var(--line); }
+nav.site { max-width: 760px; margin: 0 auto; display:flex; align-items:center; justify-content: space-between; padding: 14px 20px; }
+nav.site .brand { font-weight:700; font-size:1.15rem; letter-spacing:.02em; }
+nav.site ul { list-style:none; display:flex; gap:22px; margin:0; padding:0; }
+nav.site a { text-decoration:none; color:var(--ink); font-size:.95rem; }
+nav.site a[aria-current="page"] { color: var(--accent-ink); font-weight:700; border-bottom:2px solid var(--accent); }
+main { max-width: 760px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size:1.9rem; margin:.2em 0 .3em; }
+p.dek { color:var(--muted); font-size:1.05rem; max-width:60ch; }
+.page-link { display: block; margin-bottom: 1.2em; background:var(--card); border:1px solid var(--line); border-radius:8px; padding: 14px 18px; }
+.page-link a { text-decoration: none; color: var(--ink); font-weight: 600; display: block; }
+.page-link a:hover { color: var(--accent-ink); }
+.page-link .desc { color: var(--muted); font-size: 0.95rem; margin-top: 0.25em; }
+footer.site { border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; padding:24px 20px; text-align:center; }
+</style>
+</head>
+<body>
+<header class="site">
+  <nav class="site">
+    <span class="brand">Meridian analyst handbook</span>
+    <ul><li><a href="/" aria-current="page">Handbook</a></li></ul>
+  </nav>
+</header>
+<main>
+
+<h1>Meridian analyst handbook</h1>
+<p class="dek">Reference material for building a ratio grid you can defend line by line.</p>
+
+<div class="page-link">
+  <a href="/ratio-families">Ratio families — a rapid primer</a>
+  <span class="desc">Ten ratios, four families: liquidity, profitability, leverage, efficiency. The formula and the signal for each, before you open the workbook.</span>
+</div>
+
+</main>
+<footer class="site">This handbook describes a fictional firm, created for instructional use.</footer>
+</body>
+</html>

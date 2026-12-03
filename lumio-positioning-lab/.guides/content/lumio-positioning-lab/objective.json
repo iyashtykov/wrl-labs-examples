@@ -1,0 +1,15 @@
+{
+  "id" : "objective",
+  "title" : "What you are being asked to produce",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "page",
+    "chapter" : "orientation",
+    "prototype_id" : "io.objective",
+    "leak_class" : "L0",
+    "type" : "deliverable-spec",
+    "channel" : "console",
+    "vehicle" : "console-objective",
+    "beat" : "arrive"
+  }
+}

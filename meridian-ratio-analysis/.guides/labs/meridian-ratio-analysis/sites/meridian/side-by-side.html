@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side-by-Side — statements</title>
+<style>
+:root { color-scheme: light; --ink:#1b1d22; --muted:#5b6270; --bg:#f7f8fa; --card:#ffffff;
+  --line:#dde1e7; --accent:#274b7a; --accent-ink:#17325a; --warm:#eef1f6; --cool:#e9eef5; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  color: var(--ink); background: var(--bg); line-height:1.5; }
+a { color: var(--accent-ink); }
+header.site { background: linear-gradient(120deg, var(--warm), var(--cool)); border-bottom: 1px solid var(--line); }
+nav.site { max-width: 1040px; margin: 0 auto; display:flex; align-items:center; justify-content: space-between; padding: 12px 20px; flex-wrap: wrap; gap: 8px; }
+nav.site .brand { font-weight:700; font-size:1.05rem; letter-spacing:.01em; }
+nav.site ul { list-style:none; display:flex; gap:16px; margin:0; padding:0; flex-wrap: wrap; }
+nav.site a { text-decoration:none; color:var(--ink); font-size:.92rem; padding: 4px 2px; }
+nav.site a[aria-current="page"] { color: var(--accent-ink); font-weight:700; border-bottom:2px solid var(--accent); }
+main { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+h1 { font-size:1.6rem; margin:.2em 0 .1em; }
+p.dek { color:var(--muted); font-size:1rem; max-width:70ch; }
+table.statement { width:100%; border-collapse: collapse; background:var(--card); border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-top:18px; }
+table.statement th, table.statement td { padding:7px 14px; text-align:right; font-variant-numeric: tabular-nums; border-top:1px solid var(--line); }
+table.statement th:first-child, table.statement td:first-child { text-align:left; font-variant-numeric: normal; }
+table.statement thead th { background:var(--warm); border-top:none; text-align:right; }
+table.statement thead th:first-child { text-align:left; }
+table.statement tr.subtotal td, table.statement tr.subtotal th { font-weight:700; background:#fbfbfa; }
+.note { background:var(--warm); border-radius:8px; padding:14px 18px; margin-top:20px; font-size:.92rem; }
+footer.site { border-top:1px solid var(--line); color:var(--muted); font-size:.82rem; padding:22px 20px; text-align:center; }
+</style>
+</head>
+<body>
+<header class="site">
+  <nav class="site">
+    <span class="brand">Meridian Capital Partners — Source World</span>
+    <ul>
+      <li><a href="/overview">Overview</a></li>
+      <li><a href="/ridgeline">Ridgeline Outfitters</a></li>
+      <li><a href="/kestrel">Kestrel Athletic</a></li>
+      <li><a href="/basalt">Basalt Goods</a></li>
+      <li><a href="/side-by-side" aria-current="page">Side-by-Side</a></li>
+      <li><a href="/sector-brief">Sector Brief</a></li>
+    </ul>
+  </nav>
+</header>
+<main>
+
+<h1>Side-by-Side</h1>
+<p class="dek">All three statements in one table. Useful when comparing a single line item across companies — the headline numbers are repeated here for convenience.</p>
+
+<table class="statement">
+<thead><tr><th>Line item ($000s)</th><th>Ridgeline Outfitters</th><th>Kestrel Athletic</th><th>Basalt Goods</th></tr></thead>
+<tbody>
+<tr><td>Revenue</td><td>96,500</td><td>84,200</td><td>71,800</td></tr>
+<tr><td>Cost of goods sold / Cost of revenue</td><td>55,000</td><td>42,900</td><td>45,400</td></tr>
+<tr class="subtotal"><td>Gross profit</td><td>41,500</td><td>41,300</td><td>26,400</td></tr>
+<tr><td>Operating expenses</td><td>29,800</td><td>30,100</td><td>21,900</td></tr>
+<tr class="subtotal"><td>Operating income</td><td>11,700</td><td>11,200</td><td>4,500</td></tr>
+<tr><td>Gain on sale of facility</td><td>—</td><td>6,800</td><td>—</td></tr>
+<tr><td>Interest expense</td><td>(1,400)</td><td>(3,900)</td><td>(300)</td></tr>
+<tr class="subtotal"><td>Pre-tax income</td><td>10,300</td><td>14,100</td><td>4,200</td></tr>
+<tr><td>Income tax</td><td>(2,400)</td><td>(3,100)</td><td>(1,000)</td></tr>
+<tr class="subtotal"><td>Net income</td><td>7,900</td><td>11,000</td><td>3,200</td></tr>
+<tr><td>Total current assets</td><td>33,800</td><td>27,400</td><td>41,500</td></tr>
+<tr><td>Total assets</td><td>63,000</td><td>68,000</td><td>60,000</td></tr>
+<tr><td>Total current liabilities</td><td>18,000</td><td>32,000</td><td>11,000</td></tr>
+<tr><td>Total liabilities</td><td>31,000</td><td>55,000</td><td>16,000</td></tr>
+<tr class="subtotal"><td>Total equity</td><td>32,000</td><td>13,000</td><td>44,000</td></tr>
+</tbody>
+</table>
+
+<p class="note"><strong>Note:</strong> Kestrel labels its cost line "Cost of revenue"; Ridgeline and Basalt use "Cost of goods sold." Basalt breaks operating expenses into two sub-lines. Statements are presented as received — not standardized.</p>
+
+</main>
+<footer class="site">Ridgeline Outfitters, Kestrel Athletic and Basalt Goods are fictional, created for instructional use.</footer>
+</body>
+</html>

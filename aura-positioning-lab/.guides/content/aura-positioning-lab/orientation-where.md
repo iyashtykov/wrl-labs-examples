@@ -1,0 +1,1 @@
+You're a junior brand strategist at a boutique agency, six months in, covering your first account with real client access: **Aura**, a headphone brand built around focus. Marcus Webb, Aura's co-founder and Head of Product, is who you're writing for.

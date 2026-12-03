@@ -1,0 +1,60 @@
+sections:
+  - key: framework
+    label: Framework
+    fields:
+      - key: target
+        label: Target customer
+        helper: Who is Lumio actually for?
+        required: true
+        requires_evidence: true
+      - key: need
+        label: Need or problem
+        helper: What problem does Lumio solve for them?
+        required: true
+        requires_evidence: true
+      - key: category
+        label: Category
+        helper: What category is Lumio competing in?
+        required: true
+        requires_evidence: true
+      - key: pod
+        label: Point of difference
+        helper: "What can Lumio claim that Chroma, Halo and Vantage cannot?"
+        required: true
+        requires_evidence: true
+      - key: rtb
+        label: Reason to believe
+        helper: "What specific, checkable fact makes the point of difference believable?"
+        required: true
+        requires_evidence: true
+  - key: deliverable
+    label: Deliverable
+    fields:
+      - key: valueProposition
+        label: Value proposition
+        helper: "Carries the point of difference. Reads like something a customer would say, not a strategist. 15 words or fewer."
+        required: true
+        max_words: 15
+      - key: rationale
+        label: Differentiation rationale
+        helper: "2-3 sentences: why this differentiates Lumio, what evidence backs it, and why a named competitor can't say the same thing."
+        required: true
+        requires_evidence: true
+  - key: pressureTest
+    label: Pressure-test your draft
+    fields:
+      - key: competitorCheck
+        label: Competitor test
+        helper: "Could Chroma, Halo or Vantage make your point-of-difference claim too? Name the one you checked against and say why it survives or doesn't."
+      - key: evidenceCheck
+        label: Evidence audit
+        helper: "Is your reason to believe a specific, checkable fact, or a quality word like 'innovative'? Name the fact."
+      - key: compressionCheck
+        label: Compression test
+        helper: "Read your value proposition aloud. Does it sound like a customer said it, or a strategist? Note what you'd tighten."
+      - key: revisionNote
+        label: "What changed, and why"
+        helper: "Say what you changed because of these three checks — or, if nothing changed, defend that choice with a reason."
+preview: "For [target customer] who [need or problem], Lumio is the [category] that [point of difference], because [reason to believe]."
+submit_label: Send to Theo
+evidence_linking: true

@@ -1,0 +1,22 @@
+{
+  "type": "multiple-choice",
+  "taskId": "aura-cb-evidence",
+  "source": {
+    "name": "The finding behind it",
+    "showName": true,
+    "instructions": "Which finding, from which page, best supports that segment?",
+    "guidance": "Find the study data that is specifically about the people you chose. Marcus warned you the home page isn't the answer, and the Course Book isn't Aura's site.",
+    "showGuidanceAfterResponseOption": { "type": "Attempts", "passedFrom": 2 },
+    "showExpectedAnswerOption": { "type": "Never" },
+    "points": 1,
+    "maxAttemptsCount": 0,
+    "multipleResponse": false,
+    "isRandomized": false,
+    "answers": [
+      { "_id": "a", "correct": false, "answer": "Home — \"40 hours. Zero distractions. Every environment.\"" },
+      { "_id": "b", "correct": true, "answer": "Press — Harwick Institute study: 112 knowledge workers completed tasks 27% faster with Aura's adaptive ANC." },
+      { "_id": "c", "correct": false, "answer": "Brand basics — 19% repeat purchase rate." },
+      { "_id": "d", "correct": false, "answer": "Reviews — customers asking for gaming modes and EQ." }
+    ]
+  }
+}

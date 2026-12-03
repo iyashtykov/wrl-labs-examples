@@ -1,0 +1,16 @@
+{
+  "id" : "reconcile-cause-symptom",
+  "title" : "Cause vs. symptom",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "page",
+    "chapter" : "examples",
+    "prototype_id" : "io.reconcile-cause-symptom",
+    "leak_class" : "L1",
+    "type" : "worked-example",
+    "channel" : "aside",
+    "vehicle" : "aside-exemplar",
+    "beat" : "reconcile",
+    "order" : 2
+  }
+}

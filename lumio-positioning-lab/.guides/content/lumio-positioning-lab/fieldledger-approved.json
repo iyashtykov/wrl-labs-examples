@@ -1,0 +1,15 @@
+{
+  "id" : "fieldledger-approved",
+  "title" : "Fieldledger — positioning statement (approved)",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "page",
+    "chapter" : "examples",
+    "prototype_id" : "io.fieldledger-approved",
+    "leak_class" : "L2",
+    "type" : "worked-example",
+    "channel" : "world",
+    "vehicle" : "doc-prior-work",
+    "gate" : "ev.commit_sent"
+  }
+}

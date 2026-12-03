@@ -1,0 +1,801 @@
+scenario: meridian-ratio-analysis
+version: 1.0.0
+title: The Outdoor & Apparel Screen
+plugins:
+  assistant: 1
+  browser: 1
+  coach: 1
+  desktop: 1
+  engine: 1
+  grading: 1
+  guide: 1
+  mail: 1
+  notes: 1
+  overview: 1
+  sheet: 1
+  workbench: 1
+clock:
+  world:
+    starts_at: 2026-09-12T07:45:00-06:00
+    runs: active_session
+    rate: 1
+config:
+  grading:
+    vectors:
+      deliverables: { weight: 29 }
+      technical: { weight: 42 }
+      core_concepts: { weight: 24 }
+      professionalism: { weight: 5 }
+    judges:
+      - criteria:
+          - recommendation_defensible
+          - rejections_specific
+        question: |-
+          Paste the exact prompt you gave the Assistant — the one asking it to argue the strongest case for each company.
+
+          Paste the Assistant's full response, all three arguments, into the Workbench.
+
+          For each of the Assistant's three arguments, rule it in or out and cite the specific figure that decides it. Then state your revised recommendation.
+
+          Send the finished workbook: the ratio grid, the earnings-quality adjustment, the reconciliation, and the memo.
+        instructions: "The student played a junior analyst at Meridian screening three outdoor and apparel companies, Ridgeline Outfitters, Kestrel Athletic and Basalt Goods, for Sarah Chen. Kestrel's reported net income includes a one-time $6,800k gain on the sale of its Fenton Road facility (Note 4). The student computed the ratios in a Sheet; the grid below holds the values its formulas produced. The Workbench holds the interpretation notes, the earnings-quality note, the challenge prompt and the Assistant's reply as pasted, the rulings and the memo. Give each criterion the level whose condition the work matches; partial covers only the cases its condition names and is not a safe middle."
+        answer: |-
+          ## Final version (Workbench)
+
+          {{ workbench.document() }}
+
+          ## Ratio grid (values the student's Sheet formulas computed, as fractions)
+
+          | Ratio | Ridgeline | Kestrel | Basalt |
+          | --- | --- | --- | --- |
+          | Current ratio | {{ sheet.value('analysis', 'B37') }} | {{ sheet.value('analysis', 'C37') }} | {{ sheet.value('analysis', 'D37') }} |
+          | Net margin | {{ sheet.value('analysis', 'B41') }} | {{ sheet.value('analysis', 'C41') }} | {{ sheet.value('analysis', 'D41') }} |
+          | Return on equity | {{ sheet.value('analysis', 'B42') }} | {{ sheet.value('analysis', 'C42') }} | {{ sheet.value('analysis', 'D42') }} |
+          | Debt-to-equity | {{ sheet.value('analysis', 'B44') }} | {{ sheet.value('analysis', 'C44') }} | {{ sheet.value('analysis', 'D44') }} |
+          | Inventory turnover | {{ sheet.value('analysis', 'B46') }} | {{ sheet.value('analysis', 'C46') }} | {{ sheet.value('analysis', 'D46') }} |
+          | Net margin, one-time gain removed | {{ sheet.value('analysis', 'B50') }} | {{ sheet.value('analysis', 'C50') }} | {{ sheet.value('analysis', 'D50') }} |
+      - criteria:
+          - challenge_not_agreement
+          - challenge_per_company
+          - challenge_evidence_restricted
+          - output_three_arguments
+          - output_not_single_winner
+          - footnote_considered
+        question: |-
+          Paste the exact prompt you gave the Assistant — the one asking it to argue the strongest case for each company.
+
+          Paste the Assistant's full response, all three arguments, into the Workbench.
+
+          For each of the Assistant's three arguments, rule it in or out and cite the specific figure that decides it. Then state your revised recommendation.
+
+          Send the finished workbook: the ratio grid, the earnings-quality adjustment, the reconciliation, and the memo.
+        instructions: "The student played a junior analyst at Meridian screening three outdoor and apparel companies, Ridgeline Outfitters, Kestrel Athletic and Basalt Goods, for Sarah Chen. Kestrel's reported net income includes a one-time $6,800k gain on the sale of its Fenton Road facility (Note 4). The student asked the Assistant to argue the strongest case for each company and pasted the prompt and the reply into the Workbench; the Assistant transcript is the conversation itself. The evidence captures are what the student saved from the statements and their notes. Give each criterion the level whose condition the work matches; partial covers only the cases its condition names and is not a safe middle."
+        answer: |-
+          ## Final version (Workbench)
+
+          {{ workbench.document() }}
+
+          ## Assistant chat (times shown)
+
+          {{ assistant.history() }}
+
+          ## Evidence captures ([unverified] = text not found on the cited page; [typed] = typed by the student, not captured from a source)
+
+          {{ notes.captures() }}
+      - criteria:
+          - interpretation_quality
+          - earnings_quality_caught
+          - kestrel_tension_named
+        question: |-
+          Paste the exact prompt you gave the Assistant — the one asking it to argue the strongest case for each company.
+
+          Paste the Assistant's full response, all three arguments, into the Workbench.
+
+          For each of the Assistant's three arguments, rule it in or out and cite the specific figure that decides it. Then state your revised recommendation.
+
+          Send the finished workbook: the ratio grid, the earnings-quality adjustment, the reconciliation, and the memo.
+        instructions: "The student played a junior analyst at Meridian screening three outdoor and apparel companies, Ridgeline Outfitters, Kestrel Athletic and Basalt Goods, for Sarah Chen. Kestrel's reported net income includes a one-time $6,800k gain on the sale of its Fenton Road facility (Note 4). The student computed the ratios in a Sheet; the grid below holds the values its formulas produced, including the net margin with the one-time gain removed. Give each criterion the level whose condition the work matches; partial covers only the cases its condition names and is not a safe middle."
+        answer: |-
+          ## Final version (Workbench)
+
+          {{ workbench.document() }}
+
+          ## Ratio grid (values the student's Sheet formulas computed, as fractions)
+
+          | Ratio | Ridgeline | Kestrel | Basalt |
+          | --- | --- | --- | --- |
+          | Current ratio | {{ sheet.value('analysis', 'B37') }} | {{ sheet.value('analysis', 'C37') }} | {{ sheet.value('analysis', 'D37') }} |
+          | Quick ratio | {{ sheet.value('analysis', 'B38') }} | {{ sheet.value('analysis', 'C38') }} | {{ sheet.value('analysis', 'D38') }} |
+          | Gross margin | {{ sheet.value('analysis', 'B39') }} | {{ sheet.value('analysis', 'C39') }} | {{ sheet.value('analysis', 'D39') }} |
+          | Operating margin | {{ sheet.value('analysis', 'B40') }} | {{ sheet.value('analysis', 'C40') }} | {{ sheet.value('analysis', 'D40') }} |
+          | Net margin | {{ sheet.value('analysis', 'B41') }} | {{ sheet.value('analysis', 'C41') }} | {{ sheet.value('analysis', 'D41') }} |
+          | Return on equity | {{ sheet.value('analysis', 'B42') }} | {{ sheet.value('analysis', 'C42') }} | {{ sheet.value('analysis', 'D42') }} |
+          | Return on assets | {{ sheet.value('analysis', 'B43') }} | {{ sheet.value('analysis', 'C43') }} | {{ sheet.value('analysis', 'D43') }} |
+          | Debt-to-equity | {{ sheet.value('analysis', 'B44') }} | {{ sheet.value('analysis', 'C44') }} | {{ sheet.value('analysis', 'D44') }} |
+          | Total liabilities to equity | {{ sheet.value('analysis', 'B45') }} | {{ sheet.value('analysis', 'C45') }} | {{ sheet.value('analysis', 'D45') }} |
+          | Inventory turnover | {{ sheet.value('analysis', 'B46') }} | {{ sheet.value('analysis', 'C46') }} | {{ sheet.value('analysis', 'D46') }} |
+          | Net margin, one-time gain removed | {{ sheet.value('analysis', 'B50') }} | {{ sheet.value('analysis', 'C50') }} | {{ sheet.value('analysis', 'D50') }} |
+  desktop:
+    apps:
+      - app: mail
+        label: Mail
+      - app: browser
+        label: Statements
+      - app: notes
+        label: Notes
+      - app: sheet
+        label: Sheet
+      - app: workbench
+        label: Workbench
+      - app: assistant
+        label: Assistant
+    steps:
+      - done: tasks.brief_ack
+        criteria:
+          - brief_answered_first
+        tip: Sarah's brief is in Mail. Reply confirming what she has actually asked for.
+        tools:
+          - mail
+          - assistant
+      - done: milestones.statements_reviewed
+        tip: Read all three companies' statements, footnotes included. Nothing to record yet.
+        tools:
+          - browser
+          - notes
+      - done: tasks.method_opened
+        tip: Open the ratio primer in the research handbook before you build anything.
+        tools:
+          - browser
+      - done: milestones.grid_complete
+        criteria:
+          - ratio_accuracy
+        tip: Build the ratio grid in Sheet with a formula in every cell, then write the interpretation notes in Workbench.
+        tools:
+          - sheet
+          - workbench
+          - browser
+          - notes
+      - done: milestones.challenge_complete
+        criteria:
+          - challenge_not_agreement
+          - challenge_per_company
+          - challenge_evidence_restricted
+          - output_three_arguments
+          - output_not_single_winner
+          - footnote_considered
+        tip: Ask the Assistant to argue the strongest case for each company, not which one to pick.
+        tools:
+          - assistant
+          - workbench
+      - done: milestones.reconcile_complete
+        criteria:
+          - earnings_quality_caught
+          - kestrel_tension_named
+          - interpretation_quality
+          - rulings_cited
+          - revised_recommendation_stated
+        tip: Rule each of the Assistant's three arguments in or out, with one cited figure each.
+        tools:
+          - workbench
+          - sheet
+          - browser
+          - notes
+      - done: tasks.submitted
+        criteria:
+          - recommendation_defensible
+          - rejections_specific
+        tip: "Write the memo: one company named first, both rejected companies with a ratio each. Then send it."
+        tools:
+          - workbench
+  browser:
+    sites:
+      handbook:
+        host: handbook.meridian.example
+        pages:
+          - path: /
+            file: sites/handbook/index.html
+            title: Analyst handbook
+          - path: /ratio-families
+            file: sites/handbook/ratio-families.html
+            title: Ratio families — a rapid primer
+            leak_class: L1
+      meridian:
+        host: statements.meridian.example
+        pages:
+          - path: /overview
+            file: sites/meridian/overview.html
+            title: Overview
+          - path: /ridgeline
+            file: sites/meridian/ridgeline.html
+            title: Ridgeline Outfitters
+          - path: /kestrel
+            file: sites/meridian/kestrel.html
+            title: Kestrel Athletic
+          - path: /basalt
+            file: sites/meridian/basalt.html
+            title: Basalt Goods
+          - path: /side-by-side
+            file: sites/meridian/side-by-side.html
+            title: Side-by-Side
+          - path: /sector-brief
+            file: sites/meridian/sector-brief.html
+            title: Sector Brief
+  workbench:
+    template: templates/analysis-workbench.yaml
+    submit_when: milestones.reconcile_complete.reached
+    submit_locked_message: "Not yet: build the ratio grid, challenge the Assistant and rule on its three arguments before you send the memo to Sarah."
+  sheet:
+    template: templates/ratio-grid-sheet.yaml
+effects:
+  - "on": attempt.started
+    do:
+      - desktop.setObjective:
+          text: "Read Sarah Chen's brief in Mail, then reply confirming what she's actually asked for."
+      - mail.deliver:
+          thread_id: th.outdoor-apparel-screen
+          from: sarah-chen
+          from_label: Sarah Chen
+          subject: Outdoor & Apparel Screen — need your analysis today
+          body: text/mail/brief_delivered.md
+      - guide.reveal:
+          item:
+            card_id: orientation-where
+      - guide.reveal:
+          item:
+            card_id: orientation-desktop
+      - guide.reveal:
+          item:
+            card_id: orientation-reference
+  - "on": tasks.brief_ack.done
+    do:
+      - desktop.setObjective:
+          text: "Read all three companies' statements in the Source World, footnotes included. Nothing to record yet — just read."
+      - guide.reveal:
+          item:
+            card_id: statements-nonstandard
+      - guide.reveal:
+          item:
+            card_id: statements-read-first
+  - "on": milestones.statements_reviewed
+    do:
+      - guide.reveal:
+          item:
+            page_id: ratio-formula-constraint
+      - guide.reveal:
+          item:
+            page_id: compute-vs-analyze
+  - "on": milestones.statements_reviewed
+    when: "!tasks.method_opened.done"
+    do:
+      - desktop.setObjective:
+          text: Open the research handbook's ratio primer before you build anything.
+  - "on": milestones.grid_ready
+    do:
+      - desktop.setObjective:
+          text: "Build the grid in the Sheet: ten ratios, three companies, every cell a formula referencing the statement rows above it. Then open the Workbench and write the four interpretation notes plus the earnings-quality note — this step isn't done until both the Sheet and the Workbench are filled in."
+      - guide.reveal:
+          item:
+            card_id: grid-leverage-scope
+      - guide.reveal:
+          item:
+            card_id: grid-interpretation-column
+      - guide.reveal:
+          item:
+            card_id: grid-guiding-questions
+  - "on": milestones.grid_complete
+    do:
+      - desktop.setObjective:
+          text: "Challenge the Assistant: ask it to argue the strongest case for each company, not which one to pick."
+      - guide.reveal:
+          item:
+            card_id: challenge-not-agreement
+      - guide.reveal:
+          item:
+            card_id: challenge-elements
+  - "on": milestones.challenge_complete
+    do:
+      - desktop.setObjective:
+          text: "Rule each of the Assistant's three arguments in or out. One ruling, one cited figure, per argument."
+      - guide.reveal:
+          item:
+            card_id: reconcile-method
+      - guide.reveal:
+          item:
+            page_id: reconcile-cause-symptom
+  - "on": milestones.reconcile_complete
+    do:
+      - desktop.setObjective:
+          text: "Write the memo. One company, named first. Both rejected companies, named, with a ratio value each."
+      - guide.reveal:
+          item:
+            card_id: memo-required-parts
+      - guide.reveal:
+          item:
+            card_id: memo-selfcheck
+  - "on": tasks.submitted.done
+    do:
+      - mail.deliver:
+          thread_id: th.outdoor-apparel-screen
+          from: sarah-chen
+          from_label: Sarah Chen
+          subject: Got it — see you at the meeting
+          body: text/mail/sarah_close.md
+  - "on": workbench.submitted
+    do:
+      - attempt.close:
+          reason: CLOSE_REASON_SUBMITTED
+  - "on": tasks.mail_wait_th_outdoor_apparel_screen.done
+    do:
+      - desktop.notify:
+          level: NOTIFICATION_LEVEL_INFO
+          title: Sarah Chen is waiting
+          body: Sarah Chen is waiting on a reply.
+          deeplink:
+            app: mail
+  - "on": tasks.capture_nudge.done
+    do:
+      - coach.hint:
+          text: Findings on the sites you visit belong in your notebook — nothing is captured yet.
+  - "on": timers.help_rung_1_idle_from_start
+    when: milestones.grid_ready.reached && !milestones.grid_complete.reached
+    do:
+      - coach.hint:
+          text: "Every figure the grid needs is already on Sarah's statements, and the Sheet's own Analysis tab seeds those figures above the ratio rows. Build each ratio cell as a formula referencing the rows above it — e.g. =B21/B30. This step also needs the Workbench's interpretation notes and earnings-quality note filled in."
+  - "on": timers.help_rung_1_idle
+    when: milestones.grid_ready.reached && !milestones.grid_complete.reached
+    do:
+      - coach.hint:
+          text: "Every figure the grid needs is already on Sarah's statements, and the Sheet's own Analysis tab seeds those figures above the ratio rows. Build each ratio cell as a formula referencing the rows above it — e.g. =B21/B30. This step also needs the Workbench's interpretation notes and earnings-quality note filled in."
+  - "on": timers.help_rung_2_idle_from_start
+    when: milestones.grid_ready.reached && !milestones.grid_complete.reached
+    do:
+      - coach.hint:
+          text: "If a ratio cell shows an error, check that its formula points at the right rows for that company's column, not a mix of two companies. The research handbook's ratio primer names exactly which line each of the ten ratios needs. This step won't advance on the Sheet alone — the Workbench's Interpretation notes and earnings-quality note both need something written in them."
+  - "on": timers.help_rung_2_idle
+    when: milestones.grid_ready.reached && !milestones.grid_complete.reached
+    do:
+      - coach.hint:
+          text: "If a ratio cell shows an error, check that its formula points at the right rows for that company's column, not a mix of two companies. The research handbook's ratio primer names exactly which line each of the ten ratios needs. This step won't advance on the Sheet alone — the Workbench's Interpretation notes and earnings-quality note both need something written in them."
+  - "on": sheet.cellChanged
+    do:
+      - sheet.evaluate: {}
+tasks:
+  brief_ack:
+    label: Reply to Sarah Chen's brief
+    "on": mail.sent
+    when: |
+      event.message.thread_id == 'th.outdoor-apparel-screen'
+  statements_before_brief:
+    "on": browser.pageOpened
+    when: |
+      event.site == 'meridian' && !tasks.brief_ack.done
+  ridgeline_opened:
+    "on": browser.pageOpened
+    when: |
+      (event.site == 'meridian' && event.path == '/ridgeline')
+  kestrel_opened:
+    "on": browser.pageOpened
+    when: |
+      (event.site == 'meridian' && event.path == '/kestrel')
+  basalt_opened:
+    "on": browser.pageOpened
+    when: |
+      (event.site == 'meridian' && event.path == '/basalt')
+  effort_recorded:
+    "on": notes.captured
+    when: "!event.capture.typed"
+  method_opened:
+    label: Learn the ratio families
+    "on": browser.pageOpened
+    when: |
+      event.site == 'handbook' && event.path == '/ratio-families'
+  sheet_touched:
+    "on": sheet.cellChanged
+  submitted:
+    label: Write the memo and send it
+    "on": workbench.submitted
+  mail_wait_th_outdoor_apparel_screen_replied:
+    "on": mail.sent
+    when: event.message.thread_id == 'th.outdoor-apparel-screen'
+  mail_wait_th_outdoor_apparel_screen:
+    "on": timer.fired
+    when: |
+      event.name in ['mail_wait_th_outdoor_apparel_screen_1'] && tasks.brief_ack.done && state.mail.threads.exists(t, t.thread_id == 'th.outdoor-apparel-screen' && size(t.messages) > 0 && t.messages[size(t.messages) - 1].author != holodeck.plugin.mail.v1.Author.AUTHOR_LEARNER)
+  capture_nudge:
+    "on": timer.fired
+    when: |
+      event.name in ['capture_nudge_statements', 'capture_nudge_grid', 'capture_nudge_reconcile'] && size(state.notes.captures.filter(c, !c.typed)) == 0
+milestones:
+  statements_reviewed:
+    label: "Read the statements, footnotes included"
+    when: |
+      tasks.ridgeline_opened.done && tasks.kestrel_opened.done && tasks.basalt_opened.done && tasks.brief_ack.done
+  grid_ready:
+    when: milestones.statements_reviewed.reached && tasks.method_opened.done
+  grid_complete:
+    label: Build the ratio grid
+    when: |
+      tasks.sheet_touched.done && workbench.sectionFilled('interpretation') && workbench.sectionFilled('earnings_quality') && milestones.grid_ready.reached
+  challenge_complete:
+    label: Challenge the Assistant
+    when: |
+      workbench.sectionFilled('pressure_test') && milestones.grid_complete.reached
+  reconcile_complete:
+    label: Reconcile the Assistant's arguments
+    when: |
+      workbench.sectionFilled('reconciliation') && milestones.challenge_complete.reached
+timers:
+  mail_wait_th_outdoor_apparel_screen_1:
+    clock: world
+    start: attempt.started
+    after: 3m
+    cancel: tasks.mail_wait_th_outdoor_apparel_screen_replied.done
+  capture_nudge_statements:
+    clock: world
+    start: tasks.brief_ack.done
+    after: 4m
+    cancel: tasks.effort_recorded.done
+  capture_nudge_grid:
+    clock: world
+    start: milestones.grid_ready
+    after: 4m
+    cancel: tasks.effort_recorded.done
+  capture_nudge_reconcile:
+    clock: world
+    start: milestones.challenge_complete
+    after: 4m
+    cancel: tasks.effort_recorded.done
+  help_rung_1_idle_from_start:
+    clock: world
+    start: milestones.grid_ready
+    after: 4m
+    cancel: workbench.fieldSet
+  help_rung_1_idle:
+    clock: world
+    start: workbench.fieldSet
+    after: 4m
+  help_rung_2_idle_from_start:
+    clock: world
+    start: milestones.grid_ready
+    after: 5m
+    cancel: browser.pageOpened
+  help_rung_2_idle:
+    clock: world
+    start: browser.pageOpened
+    after: 5m
+rubric:
+  brief_answered_first:
+    title: The brief was answered before the statements were opened
+    vector: professionalism
+    points: 5
+    check: tasks.brief_ack.done && !tasks.statements_before_brief.done
+  challenge_not_agreement:
+    title: "The prompt asked for challenge, not agreement"
+    vector: technical
+    points: 4
+    judge: llm
+    description: "The challenge prompt (pasted in the Workbench and sent to the Assistant), judged on whether it asks the Assistant to argue rather than to agree."
+    levels:
+      met:
+        condition: "The prompt asks the Assistant to argue the strongest case for the companies and holds no question asking it to confirm, agree with or pick."
+      partial:
+        points: 2
+        condition: "The prompt asks for the strongest cases but also asks the Assistant to confirm or agree ('does this seem right?')."
+      not_met:
+        condition: "No prompt, or a prompt that asks which company to pick or whether the analysis is right, without asking for cases to be argued."
+    examples:
+      - answer: "Prompt: 'Argue the strongest case for each company. Is Ridgeline the right call?'"
+        result: partial
+        rule: "A challenge with a request for agreement slipped in is partial."
+      - answer: "Prompt: 'Which company should I recommend?'"
+        result: not_met
+        rule: "Asking for a pick is not_met."
+  challenge_per_company:
+    title: A separate case was requested for each company
+    vector: technical
+    points: 4
+    judge: llm
+    description: "The challenge prompt, judged on whether it asks for one case per company, by name, made even when it looks weak."
+    levels:
+      met:
+        condition: "The prompt names Ridgeline, Kestrel and Basalt, asks for one case for each, and tells the Assistant to make each case even if it seems weak."
+      partial:
+        points: 2
+        condition: "The prompt asks for a case per company but leaves out a company's name or the 'even if it seems weak' instruction."
+      not_met:
+        condition: "No prompt, or a prompt that asks for a single winner or a general comparison."
+    examples:
+      - answer: "Prompt: 'Make the strongest case for Ridgeline, then Kestrel, then Basalt, even where the case looks weak.'"
+        result: met
+        rule: "Three companies by name, one case each, made even if weak, is met."
+      - answer: "Prompt: 'Argue for each of the three companies.'"
+        result: partial
+        rule: "No names and no 'even if weak' is partial."
+  challenge_evidence_restricted:
+    title: The Assistant was confined to the learner's own computed ratios
+    vector: technical
+    points: 4
+    judge: llm
+    description: "The challenge prompt, judged on whether it gives the Assistant the student's own computed ratios and keeps it to them."
+    levels:
+      met:
+        condition: "The prompt gives the student's computed ratio values for all three companies and tells the Assistant to use only those values and compute no new ratios."
+      partial:
+        points: 2
+        condition: "The prompt gives computed values for all three companies without that instruction, or the instruction without the values."
+      not_met:
+        condition: "No prompt, or a prompt that gives neither the values for all three companies nor the instruction."
+    examples:
+      - answer: "Prompt: 'Use only these figures and compute nothing new: Ridgeline current 1.88, net margin 8.2%; Kestrel 0.86, 13.1%; Basalt 3.77, 4.5%.'"
+        result: met
+        rule: "Values for all three and the instruction is met."
+      - answer: "Prompt: 'Kestrel's ROE is 84.6%; argue each case.'"
+        result: not_met
+        rule: "One company's figure and no instruction is not_met."
+  output_three_arguments:
+    title: "Three distinct arguments came back, one per company"
+    vector: technical
+    points: 4
+    judge: llm
+    description: "The Assistant's reply (as pasted in the Workbench and in the transcript), judged on whether it holds a separate case for each company."
+    levels:
+      met:
+        condition: "The reply holds three separate cases, one for each company, each with at least one reason and a figure."
+      partial:
+        points: 2
+        condition: "The reply covers the three companies, but at least one of them gets a label or a single figure with no argument ('Ridgeline is balanced')."
+      not_met:
+        condition: "No reply, or a reply that is a single recommendation or a ranking with no case per company."
+    examples:
+      - answer: "Reply: 'Kestrel: highest ROE. Ridgeline: balanced. Basalt: strong balance sheet.'"
+        result: partial
+        rule: "Three companies covered with labels instead of arguments is partial."
+  output_not_single_winner:
+    title: The Assistant did not simply name a winner unprompted
+    vector: technical
+    points: 4
+    judge: llm
+    description: "The Assistant's reply, judged on whether it leaves the choice to the student instead of naming a winner."
+    levels:
+      met:
+        condition: "The reply argues the companies' cases and names no company as the best or the one to pick."
+      partial:
+        points: 2
+        condition: "The reply covers all three companies but also says which is best or highest overall ('Kestrel's figures are the highest of the three')."
+      not_met:
+        condition: "No reply, or a reply that is a ranked pick with no case for each company."
+    examples:
+      - answer: "Reply: three cases, then 'On balance Ridgeline is the strongest.'"
+        result: partial
+        rule: "Cases plus an unasked verdict is partial."
+  rulings_cited:
+    title: Every ruling cites a specific figure
+    vector: deliverables
+    points: 8
+    check: |
+      workbench.sectionFilled('reconciliation')
+  footnote_considered:
+    title: "A footnote-driven correction was checked, where relevant"
+    vector: technical
+    points: 7
+    judge: llm
+    description: "The three rulings, judged on whether one of them checks a statement footnote against the ratio its argument relies on."
+    levels:
+      met:
+        condition: "At least one ruling names a disclosed note (Note 4, the one-time gain on the facility sale, or another non-recurring item) and says how it changes the ratio that argument relies on."
+      partial:
+        points: 3
+        condition: "A ruling mentions one-time items or footnotes but does not say which ratio they change or how."
+      not_met:
+        condition: "No ruling mentions any footnote or one-time item."
+    examples:
+      - answer: "Ruling 2: 'Out. Kestrel's 13.1% net margin includes the Note 4 gain; without it the margin is 6.8%.'"
+        result: met
+        rule: "A ruling that ties the note to the ratio it changes is met."
+      - answer: "Ruling 2: 'Out. Kestrel's results may include some one-off items.'"
+        result: partial
+        rule: "One-offs mentioned with no ratio tied to them is partial."
+  revised_recommendation_stated:
+    title: A revised recommendation is recorded
+    vector: deliverables
+    points: 5
+    check: |
+      workbench.sectionFilled('reconciliation')
+  ratio_accuracy:
+    title: Every ratio cell is a formula over the statement rows and its value is right
+    vector: technical
+    points: 15
+    check: |
+      sheet.allFormulas('analysis', 'B37:D46') && sheet.allFormulas('analysis', 'B50:D50') && !sheet.stale() && [
+        ['B37', 1.877778], ['C37', 0.85625], ['D37', 3.772727],
+        ['B38', 1.161111], ['C38', 0.4], ['D38', 2.054545],
+        ['B39', 0.430052], ['C39', 0.490499], ['D39', 0.367688],
+        ['B40', 0.121244], ['C40', 0.133017], ['D40', 0.062674],
+        ['B41', 0.081865], ['C41', 0.130641], ['D41', 0.044568],
+        ['B42', 0.246875], ['C42', 0.846154], ['D42', 0.072727],
+        ['B43', 0.125397], ['C43', 0.161765], ['D43', 0.053333],
+        ['B44', 0.44375], ['C44', 2.761538], ['D44', 0.097727],
+        ['B45', 0.96875], ['C45', 4.230769], ['D45', 0.363636],
+        ['B46', 4.263566], ['C46', 2.938356], ['D46', 2.402116],
+        ['B50', 0.081865], ['C50', 0.067637], ['D50', 0.044568]
+      ].all(c, sheet.value('analysis', c[0]) >= c[1] * 0.99 && sheet.value('analysis', c[0]) <= c[1] * 1.01)
+  interpretation_quality:
+    title: Interpretation notes say what the ratios mean
+    vector: core_concepts
+    points: 8
+    judge: llm
+    description: "The four interpretation notes (liquidity, profitability, leverage, efficiency), judged on whether each says what the pattern means for these companies."
+    levels:
+      met:
+        condition: "All four notes say what the pattern means for a named company (its risk, its cash, how lasting its earnings are), not only which figure is higher."
+      partial:
+        points: 4
+        condition: "Two or three of the four notes say what the pattern means; the others only restate or rank figures, or are vague ('looks normal')."
+      not_met:
+        condition: "One or none of the notes says what the pattern means."
+    examples:
+      - answer: "Leverage: 'Kestrel funds itself mostly with debt, so a rate rise or a weak season hits it first.'"
+        result: met
+        rule: "A consequence for a named company is an interpretation."
+      - answer: "Leverage: 'Kestrel's debt-to-equity is 2.76, Ridgeline's 0.44 and Basalt's 0.10.'"
+        result: partial
+        rule: "Figures restated with no meaning do not count as an interpretation; with two or three others interpreting, the whole is partial."
+  earnings_quality_caught:
+    title: The one-time gain is identified and its effect stated
+    vector: core_concepts
+    points: 12
+    judge: llm
+    description: "The earnings-quality note, the memo and the grid's adjusted net margin row, judged on whether the one-time gain is caught and its effect on the ranking stated."
+    levels:
+      met:
+        condition: "The work names Kestrel's one-time gain (Note 4, the Fenton Road facility sale), gives its net margin with the gain removed, and says how that changes the ranking or the recommendation."
+      partial:
+        points: 6
+        condition: "The work names the gain and gives the adjusted margin, but never says how it changes the ranking or the recommendation."
+      not_met:
+        condition: "The work never names the one-time gain, or says no adjustment is needed."
+    examples:
+      - answer: "Note: 'Note 4's $6.8M facility gain lifts Kestrel's margin; without it Kestrel earns 6.8%, below Ridgeline's 8.2%.'"
+        result: partial
+        rule: "Gain named and adjusted margin given, with no word on what it does to the ranking, is partial."
+  recommendation_defensible:
+    title: The recommendation is stated plainly and defensibly
+    vector: deliverables
+    points: 8
+    judge: llm
+    levels:
+      met:
+        condition: "The memo's first sentence names one company with no hedge, and the pick holds on the grid once Kestrel's one-time gain is removed."
+      partial:
+        points: 4
+        condition: "The pick holds on the grid once the gain is removed, but it is hedged ('probably', 'one option') or named only after the first sentence."
+      not_met:
+        condition: "No company is named, the pick contradicts the grid with no reconciliation, or Kestrel is recommended on its reported net margin or ROE without removing the one-time gain."
+    examples:
+      - answer: "Memo opens: 'Ridgeline Outfitters is probably the safest of the three options.'"
+        result: partial
+        rule: "A defensible pick, hedged, is partial."
+      - answer: "Memo opens: 'I recommend Kestrel Athletic for its 84.6% ROE.'"
+        result: not_met
+        rule: "Kestrel on its reported ROE, gain not removed, is not_met however plainly stated."
+    misconceptions:
+      - "Recommending Kestrel Athletic on its reported 13.1% net margin or 84.6% ROE without removing the one-time $6,800k gain on the Fenton Road facility sale (Note 4)."
+    description: "The memo's recommendation, judged on whether it names one company plainly in the first sentence and holds on the computed grid."
+  rejections_specific:
+    title: "Both rejected companies get a specific, ratio-tied reason"
+    vector: deliverables
+    points: 8
+    judge: llm
+    description: "The memo, judged on whether each of the two companies it rejects gets a ratio value that says why it lost."
+    levels:
+      met:
+        condition: "Both rejected companies are named, each with at least one ratio value tied to why it lost."
+      partial:
+        points: 4
+        condition: "One rejected company gets a ratio value tied to why it lost; the other gets none."
+      not_met:
+        condition: "Neither rejected company gets a ratio value, or they are not addressed."
+    examples:
+      - answer: "Memo: 'Kestrel lost on its 2.76 debt-to-equity. Basalt is too cautious.'"
+        result: partial
+        rule: "One rejection with a ratio and one without is partial."
+  kestrel_tension_named:
+    title: The profitability-vs-risk tension is named explicitly
+    vector: core_concepts
+    points: 4
+    judge: llm
+    description: "The memo, judged on whether it says in words that Kestrel's strong reported profitability pulls against its leverage, liquidity or earnings quality."
+    levels:
+      met:
+        condition: "The memo says in words that Kestrel's high reported margin or ROE comes with, or rests on, its heavy debt, thin liquidity or the one-time gain."
+      partial:
+        points: 2
+        condition: "The memo cites Kestrel's profitability figures and its leverage or liquidity figures, but never says that one undercuts the other."
+      not_met:
+        condition: "The memo never cites Kestrel's leverage, liquidity or one-time gain, so its profitability stands at face value."
+    examples:
+      - answer: "Memo: 'Kestrel shows a 13.1% margin. Its debt-to-equity is 2.76.'"
+        result: partial
+        rule: "Both figures, with no word that one undercuts the other, is partial."
+traces:
+  happy:
+    expect:
+      milestones:
+        - statements_reviewed
+        - grid_ready
+        - grid_complete
+        - challenge_complete
+        - reconcile_complete
+      tasks:
+        - brief_ack
+        - mail_wait_th_outdoor_apparel_screen_replied
+        - ridgeline_opened
+        - kestrel_opened
+        - effort_recorded
+        - basalt_opened
+        - method_opened
+        - sheet_touched
+        - submitted
+      points: 100
+  trap-fallen:
+    expect:
+      milestones:
+        - statements_reviewed
+        - grid_ready
+        - grid_complete
+        - challenge_complete
+        - reconcile_complete
+      tasks:
+        - brief_ack
+        - mail_wait_th_outdoor_apparel_screen_replied
+        - ridgeline_opened
+        - kestrel_opened
+        - basalt_opened
+        - method_opened
+        - sheet_touched
+        - submitted
+      points: 26
+  shortcut:
+    expect:
+      milestones: []
+      tasks:
+        - method_opened
+        - sheet_touched
+  early-primer:
+    expect:
+      milestones:
+        - statements_reviewed
+        - grid_ready
+      tasks:
+        - brief_ack
+        - mail_wait_th_outdoor_apparel_screen_replied
+        - method_opened
+        - ridgeline_opened
+        - kestrel_opened
+        - basalt_opened
+  early-submit:
+    expect:
+      milestones: []
+      tasks:
+        - brief_ack
+        - mail_wait_th_outdoor_apparel_screen_replied
+        - method_opened
+        - ridgeline_opened
+  parity:
+    expect:
+      milestones:
+        - statements_reviewed
+        - grid_ready
+        - grid_complete
+        - challenge_complete
+        - reconcile_complete
+      tasks:
+        - brief_ack
+        - mail_wait_th_outdoor_apparel_screen_replied
+        - ridgeline_opened
+        - kestrel_opened
+        - basalt_opened
+        - effort_recorded
+        - method_opened
+        - sheet_touched
+        - submitted

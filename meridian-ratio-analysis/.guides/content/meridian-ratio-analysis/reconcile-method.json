@@ -1,0 +1,16 @@
+{
+  "id" : "reconcile-method",
+  "title" : "Rule it in or rule it out",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "card",
+    "chapter" : "method",
+    "prototype_id" : "io.reconcile-method",
+    "leak_class" : "L0",
+    "type" : "technique-tip",
+    "channel" : "aside",
+    "vehicle" : "aside-method-card",
+    "beat" : "reconcile",
+    "order" : 1
+  }
+}

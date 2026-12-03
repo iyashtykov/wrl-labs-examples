@@ -1,0 +1,67 @@
+{
+  "format": "codio-course-badges",
+  "version": 1,
+  "badges": [
+    {
+      "key": "brand-strategy",
+      "achievementType": "CERTIFICATION",
+      "name": "WorkReady Certified: AI Augmented Brand Strategy",
+      "shortName": "Brand Strategy",
+      "description": "A WorkReady credential in AI-augmented brand strategy, earned by completing its three badges.",
+      "image": null,
+      "criteria": "Earn all three Brand Strategy badges.",
+      "alignment": [],
+      "tag": [],
+      "resultDescription": [],
+      "children": ["brand-positioning", "brand-messaging", "brand-launch"],
+      "archived": false
+    },
+    {
+      "key": "brand-positioning",
+      "achievementType": "BADGE",
+      "name": "AI-Augmented Positioning & Value Proposition",
+      "shortName": "",
+      "description": "Positions a product from the evidence and writes a value proposition that survives the competitor test.",
+      "image": null,
+      "criteria": "Score at least 85 % of the Lumio Positioning Brief lab.",
+      "alignment": [
+        { "targetName": "Positioning statement", "targetDescription": "States the target, the frame of reference and the point of difference in one sentence.", "targetUrl": "" },
+        { "targetName": "Competitor test", "targetDescription": "Checks that the point of difference could not be claimed by a competitor.", "targetUrl": "" },
+        { "targetName": "Reason to believe", "targetDescription": "Backs the claim with specific evidence from the research.", "targetUrl": "" },
+        { "targetName": "AI direction", "targetDescription": "Directs and critiques an AI assistant instead of copying its draft.", "targetUrl": "" }
+      ],
+      "tag": ["AI Assistant", "Lumio Brand Brief", "Competitor Pages", "Positioning Canvas"],
+      "resultDescription": [{ "id": "lab-score", "name": "Lab score", "requiredValue": 85, "valueMax": 100 }],
+      "children": [],
+      "archived": false
+    },
+    {
+      "key": "brand-messaging",
+      "achievementType": "BADGE",
+      "name": "AI-Augmented Brand Messaging",
+      "shortName": "",
+      "description": "Placeholder for the second Brand Strategy lab, which does not exist yet.",
+      "image": null,
+      "criteria": "Score at least 85 % of the Brand Messaging lab.",
+      "alignment": [],
+      "tag": [],
+      "resultDescription": [{ "id": "lab-score", "name": "Lab score", "requiredValue": 85, "valueMax": 100 }],
+      "children": [],
+      "archived": false
+    },
+    {
+      "key": "brand-launch",
+      "achievementType": "BADGE",
+      "name": "AI-Augmented Launch Planning",
+      "shortName": "",
+      "description": "Placeholder for the third Brand Strategy lab, which does not exist yet.",
+      "image": null,
+      "criteria": "Score at least 85 % of the Launch Planning lab.",
+      "alignment": [],
+      "tag": [],
+      "resultDescription": [{ "id": "lab-score", "name": "Lab score", "requiredValue": 85, "valueMax": 100 }],
+      "children": [],
+      "archived": false
+    }
+  ]
+}

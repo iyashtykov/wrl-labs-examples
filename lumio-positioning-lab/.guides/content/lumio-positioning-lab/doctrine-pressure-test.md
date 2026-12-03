@@ -1,0 +1,1 @@
+A first draft tends to keep whatever you believed before you looked at the evidence. The fix isn't a better first draft. It's checking it against the same three tests Theo and Nadia will apply before you send it, not after.

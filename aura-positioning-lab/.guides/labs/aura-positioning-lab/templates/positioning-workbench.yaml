@@ -1,0 +1,44 @@
+sections:
+  - key: framework
+    label: Positioning statement
+    fields:
+      - key: target
+        label: Target customer
+        helper: "Who is actually buying this, and why are they the right focus? Trace it to Reviews or Press, not to who you think should buy it."
+        required: true
+        requires_evidence: true
+      - key: need
+        label: Need or problem
+        helper: What job are they trying to do, or what frustration are they escaping?
+        required: true
+        requires_evidence: true
+      - key: category
+        label: Category
+        helper: "What does Aura compete against in the customer's mind?"
+        required: true
+      - key: pod
+        label: Point of difference
+        helper: "What can Aura claim that Pulse, Vertex and Sonance cannot? If any competitor could say this, it's a feature, not a position."
+        required: true
+        requires_evidence: true
+      - key: rtb
+        label: Reason to believe
+        helper: "The specific, verifiable fact that makes the point of difference credible. Not an adjective. A fact."
+        required: true
+        requires_evidence: true
+  - key: deliverable
+    label: For Marcus
+    fields:
+      - key: valueProposition
+        label: Value proposition
+        helper: "The customer-facing sentence that carries your point of difference. Customer language, not strategy language. 15 words or fewer."
+        required: true
+        max_words: 15
+      - key: rationale
+        label: Differentiation rationale
+        helper: "2-3 sentences: why can't Pulse, Vertex or Sonance copy this claim?"
+        required: true
+        requires_evidence: true
+preview: "For [target customer] who [need or problem], Aura is the [category] that [point of difference], because [reason to believe]."
+submit_label: Send to Marcus
+evidence_linking: true

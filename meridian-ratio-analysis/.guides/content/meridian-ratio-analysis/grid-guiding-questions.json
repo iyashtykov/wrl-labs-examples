@@ -1,0 +1,15 @@
+{
+  "id" : "grid-guiding-questions",
+  "title" : "Work through these as you build",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "card",
+    "prototype_id" : "io.grid-guiding-questions",
+    "leak_class" : "L0",
+    "type" : "hunt-questions",
+    "channel" : "aside",
+    "vehicle" : "aside-method-card",
+    "beat" : "grid",
+    "order" : 3
+  }
+}

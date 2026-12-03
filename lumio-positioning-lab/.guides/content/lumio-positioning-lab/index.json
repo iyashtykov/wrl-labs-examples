@@ -1,0 +1,6 @@
+{
+  "id" : "lumio-positioning-lab",
+  "title" : "The Lumio Positioning Brief",
+  "type" : "chapter",
+  "order" : [ "orientation-where", "orientation-desktop", "orientation-reference", "objective", "about-this-lab", "how-we-position", "definitions", "key-test", "fieldledger-approved", "fieldledger-faded", "doctrine-pressure-test", "presubmit", "anchor" ]
+}

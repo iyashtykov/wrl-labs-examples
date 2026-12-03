@@ -1,0 +1,16 @@
+{
+  "id" : "statements-read-first",
+  "title" : "Read before you compute",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "card",
+    "chapter" : "method",
+    "prototype_id" : "io.statements-read-first",
+    "leak_class" : "L0",
+    "type" : "technique-tip",
+    "channel" : "aside",
+    "vehicle" : "aside-method-card",
+    "beat" : "statements",
+    "order" : 2
+  }
+}

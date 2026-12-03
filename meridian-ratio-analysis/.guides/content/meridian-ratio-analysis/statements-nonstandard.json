@@ -1,0 +1,16 @@
+{
+  "id" : "statements-nonstandard",
+  "title" : "Statements aren't standardized",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "card",
+    "chapter" : "concepts",
+    "prototype_id" : "io.statements-nonstandard",
+    "leak_class" : "L0",
+    "type" : "domain-norms",
+    "channel" : "aside",
+    "vehicle" : "aside-method-card",
+    "beat" : "statements",
+    "order" : 1
+  }
+}

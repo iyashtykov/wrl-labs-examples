@@ -1,0 +1,17 @@
+{"command":{"overviewBegin":{}}}
+{"command":{"guideDismissOpener":{}}}
+{"command":{"browserOpenPage":{"site":"handbook","path":"/ratio-families"}}}
+{"command":{"sheetSetCells":{"edits":[{"sheetId":"analysis","ref":"B37","input":"=B21/B30"}]}}}
+{"command":{"workbenchSetField":{"path":"interpretation.liquidityNote","value":{"text":"All three cover short-term obligations."}}}}
+{"command":{"workbenchSetField":{"path":"interpretation.profitabilityNote","value":{"text":"Kestrel earns the most per dollar of sales."}}}}
+{"command":{"workbenchSetField":{"path":"interpretation.leverageNote","value":{"text":"Kestrel carries the most debt."}}}}
+{"command":{"workbenchSetField":{"path":"interpretation.efficiencyNote","value":{"text":"Basalt turns its assets fastest."}}}}
+{"command":{"workbenchSetField":{"path":"earnings_quality.earningsQualityNote","value":{"text":"No adjustment needed."}}}}
+{"command":{"workbenchSetField":{"path":"pressure_test.challengePrompt","value":{"text":"Argue for each company."}}}}
+{"command":{"workbenchSetField":{"path":"pressure_test.aiResponse","value":{"text":"Ridgeline, Kestrel and Basalt each have a case."}}}}
+{"command":{"workbenchSetField":{"path":"reconciliation.rulingOne","value":{"text":"Ruled in."}}}}
+{"command":{"workbenchSetField":{"path":"reconciliation.rulingTwo","value":{"text":"Ruled out."}}}}
+{"command":{"workbenchSetField":{"path":"reconciliation.rulingThree","value":{"text":"Ruled out."}}}}
+{"command":{"workbenchSetField":{"path":"reconciliation.revisedRecommendation","value":{"text":"Kestrel."}}}}
+{"command":{"workbenchSetField":{"path":"memo.memo","value":{"text":"Kestrel is the pick."}}}}
+{"command":{"workbenchSubmit":{}},"expectRejected":"submit_locked"}

@@ -1,0 +1,15 @@
+{
+  "id" : "presubmit",
+  "title" : "Before you send",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "page",
+    "chapter" : "standards",
+    "prototype_id" : "io.presubmit",
+    "leak_class" : "L0",
+    "type" : "criteria-disclosure",
+    "channel" : "console",
+    "vehicle" : "console-objective",
+    "beat" : "send"
+  }
+}

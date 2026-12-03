@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lumio — tunable lighting</title>
+<style>
+  body { font-family: -apple-system, Helvetica, Arial, sans-serif; max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; color: #1c1c1c; line-height: 1.55; }
+  nav { display: flex; gap: 18px; flex-wrap: wrap; border-bottom: 1px solid #ddd; padding-bottom: 12px; margin-bottom: 32px; }
+  nav a { color: #1c1c1c; text-decoration: none; font-weight: 600; font-size: 14px; }
+  h1 { font-size: 30px; margin-bottom: 4px; }
+  h2 { font-size: 22px; margin-top: 48px; border-top: 1px solid #eee; padding-top: 28px; }
+  .lede { font-size: 17px; color: #444; }
+  .specs { display: flex; gap: 22px; flex-wrap: wrap; margin: 22px 0; }
+  .spec { background: #f6f6f4; padding: 10px 16px; border-radius: 8px; font-size: 14px; }
+  .spec b { display: block; font-size: 18px; }
+  .product { border: 1px solid #eee; border-radius: 10px; padding: 18px; margin: 14px 0; }
+  .product h3 { margin: 0 0 6px; }
+  .price { color: #6b4f1d; font-weight: 700; }
+  .schedule-table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  .schedule-table td, .schedule-table th { border: 1px solid #ddd; padding: 8px 10px; text-align: left; font-size: 14px; }
+  .disclaimer { font-size: 12px; color: #888; margin-top: 18px; }
+  .review { border-bottom: 1px solid #eee; padding: 16px 0; }
+  .review .meta { font-size: 13px; color: #666; margin-bottom: 4px; }
+  .stars { color: #b8860b; }
+  .quote { font-style: italic; border-left: 3px solid #ddd; padding-left: 14px; margin: 18px 0; }
+  .founder { margin: 20px 0; }
+  .founder h4 { margin-bottom: 2px; }
+  .article { border: 1px solid #eee; border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  .article .date { font-size: 12px; color: #888; }
+  footer { margin-top: 60px; font-size: 12px; color: #999; border-top: 1px solid #eee; padding-top: 16px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="https://lumio.example/">Home</a>
+  <a href="https://lumio.example/product">Products</a>
+  <a href="https://lumio.example/science">The Science</a>
+  <a href="https://lumio.example/reviews">Reviews</a>
+  <a href="https://lumio.example/about">About</a>
+  <a href="https://lumio.example/press">Press</a>
+</nav>
+
+<section id="home">
+  <h1>16 million colors. One app. Every room.</h1>
+  <p class="lede">Full-spectrum smart lights with app control, scheduling, and voice assistant support. Set the mood in seconds.</p>
+  <div class="specs">
+    <div class="spec"><b>1800K–6500K</b>full tunable white range</div>
+    <div class="spec"><b>CRI 97</b>color accuracy</div>
+    <div class="spec"><b>40,000+</b>customers since 2022</div>
+    <div class="spec"><b>4.3 / 5</b>average review score</div>
+  </div>
+  <div class="product">
+    <h3>The Arc — <span class="price">$189</span></h3>
+    <p>Our best-selling desk lamp. Sixteen million colors, one-tap presets, and a schedule that runs itself.</p>
+  </div>
+</section>
+
+<section id="product">
+  <h2>Products</h2>
+  <div class="product">
+    <h3>Arc — <span class="price">$189</span></h3>
+    <p>Adjustable desk lamp, weighted base, 22-inch reach. 16 million colors plus full tunable white (1800K–6500K), CRI 97, app scheduling with one-tap presets, touch dimming on the arm, works with most voice assistants.</p>
+  </div>
+  <div class="product">
+    <h3>Field — <span class="price">$349</span></h3>
+    <p>24-inch wall panel, lights a room evenly without glare. 16 million colors plus full tunable white, diffused edge-lit (no hotspots), app scheduling, wall mount or lean, pairs with Arc for whole-room scenes.</p>
+  </div>
+  <div class="product">
+    <h3>Pocket — <span class="price">$79</span></h3>
+    <p>Rechargeable portable light for travel, hotels, and borrowed desks. Full tunable white only — colors not supported. 14-hour battery, carries your saved schedule offline.</p>
+  </div>
+  <p>All products: 60-day return window, 3-year warranty, free US shipping.</p>
+</section>
+
+<section id="science">
+  <h2>The Science</h2>
+  <p><strong>Your body reads light as a clock.</strong> Cool, blue-heavy light in the morning signals alertness. Warm, amber light in the evening lets that signal fall. Unchanging light all day — or bright, cool light late at night — scrambles the signal. That's why the same person can feel sharp at 9 AM and foggy at 3 PM, or close a laptop at midnight and still be awake an hour later.</p>
+  <p><strong>What Lumio does about it:</strong> every fixture moves across color temperature on a schedule tied to your own day, gradually enough that you don't notice it happening.</p>
+  <table class="schedule-table">
+    <tr><th>Time of day</th><th>Color temperature</th><th>Effect</th></tr>
+    <tr><td>Morning</td><td>6500K</td><td>Alerting</td></tr>
+    <tr><td>Midday</td><td>4500K</td><td>Neutral focus</td></tr>
+    <tr><td>Evening</td><td>2700K</td><td>Wind-down</td></tr>
+    <tr><td>Late night</td><td>1800K</td><td>Minimal</td></tr>
+  </table>
+  <p class="disclaimer">Lumio products are not medical devices and are not intended to diagnose or treat any condition.</p>
+</section>
+
+<section id="reviews">
+  <h2>Reviews</h2>
+  <p>4.3 ★ · 1,847 verified reviews · Showing the 17 most recent.</p>
+
+  <div class="review"><div class="meta">Marisol R. · Arc · <span class="stars">★★★★★</span> · Aug 2026</div>
+  <p>I hit a wall every day around 2 PM. Started running the Arc on its midday setting and the wall moved to about 4. I'm not saying it's magic, I'm saying I get two more hours.</p></div>
+
+  <div class="review"><div class="meta">Angela M. · Arc · <span class="stars">★★★★★</span> · Aug 2026</div>
+  <p>I'm an engineer and I ship late. I used to close the laptop at 11 and then lie there until 12:30. The evening warm setting fixed that within a week. That alone was worth it.</p></div>
+
+  <div class="review"><div class="meta">Jaxon B. · Arc · <span class="stars">★★★</span> · Aug 2026</div>
+  <p>Light quality is great, but where are the effects? No music sync, no game sync, no scene animations. For $189 I expected way more from something advertising 16 million colors.</p></div>
+
+  <div class="review"><div class="meta">Lena F. · Field · <span class="stars">★★★★★</span> · Jul 2026</div>
+  <p>I paid roughly triple what a Chroma panel costs and I'd do it again. My eyes used to ache by 4 PM. They don't now. Cheap light is expensive.</p></div>
+
+  <div class="review"><div class="meta">Ryan C. · Arc · <span class="stars">★★★★★</span> · Jul 2026</div>
+  <p>Consultant, home office, long evenings. Set it to drop warm at 8 and forgot about it. Falling asleep stopped being a project I had to work at.</p></div>
+
+  <div class="review"><div class="meta">Dana S. · Field · <span class="stars">★★★</span> · Jul 2026</div>
+  <p>No Alexa routines is a real miss. I have to open their app like it's 2015. The light itself is lovely, the smart home story is not.</p></div>
+
+  <div class="review"><div class="meta">Devin K. · Arc · <span class="stars">★★★★★</span> · Jul 2026</div>
+  <p>Freelance copywriter, I track my billable hours obsessively. My afternoon output went up about 15% in the two months after I bought this. Could be coincidence. I don't think it is.</p></div>
+
+  <div class="review"><div class="meta">Mikey V. · Arc · <span class="stars">★★</span> · Jun 2026</div>
+  <p>My setup needs color. This basically does warm to cool and calls it a day. Returning it and getting something built for a battlestation.</p></div>
+
+  <div class="review"><div class="meta">Hana T. · Field · <span class="stars">★★★★★</span> · Jun 2026</div>
+  <p>I work rotating night shifts as a nurse. Sleeping during daylight has wrecked me for years. This is the first thing that's actually helped and I've tried everything.</p></div>
+
+  <div class="review"><div class="meta">Sam D. · Arc · <span class="stars">★★★★★</span> · Jun 2026</div>
+  <p>Expensive. Also the only lamp I've owned where white actually looks white. I edit photos next to it and I've stopped second-guessing my own eyes.</p></div>
+
+  <div class="review"><div class="meta">Priya N. · Pocket · <span class="stars">★★★★★</span> · Jun 2026</div>
+  <p>Grad student in a basement apartment with one tiny window. The Pocket is honestly the only reason my body knows it's daytime. I take it to the library too.</p></div>
+
+  <div class="review"><div class="meta">Tom W. · Arc · <span class="stars">★★★★</span> · May 2026</div>
+  <p>Accountant. Tax season means eleven hour days at this desk. By hour eight the difference between this and my old lamp is not subtle. Docked a star for the app being clunky.</p></div>
+
+  <div class="review"><div class="meta">Cody L. · Field · <span class="stars">★★★</span> · May 2026</div>
+  <p>Bought it for my streaming background and it's too... tasteful? Ha. Great light for working, wrong light for content.</p></div>
+
+  <div class="review"><div class="meta">Omar H. · Arc · <span class="stars">★★★</span> · May 2026</div>
+  <p>Doesn't talk to my HomeKit scenes. At this price it should be in every ecosystem. Good light held back by mediocre software.</p></div>
+
+  <div class="review"><div class="meta">Greg P. · Arc · <span class="stars">★★★★</span> · Apr 2026</div>
+  <p>Real estate, so I do paperwork at night after showings. Evening work doesn't leave me wired anymore. I didn't buy it for that and it's become the main reason I keep it.</p></div>
+
+  <div class="review"><div class="meta">Ben A. · Field · <span class="stars">★★★★</span> · Apr 2026</div>
+  <p>Video editor. Color rendering is legitimately good — I stopped fighting my monitor calibration against my room light. Wish the panel came in a larger size.</p></div>
+
+  <div class="review"><div class="meta">Carla J. · Field · <span class="stars">★★★★</span> · Mar 2026</div>
+  <p>Bought the Field for my daughter's nursery. It's beautiful and the warm setting is lovely at bedtime, but honestly it's overkill for a two-year-old. Would've been happier spending less.</p></div>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p>Founded 2021, in a converted garage in Providence, Rhode Island. Team of 34. Design in-house, manufacture with a Taiwan partner, ship from one Ohio warehouse. We answer our own support email.</p>
+  <div class="quote">"I spent eleven years measuring what light does to people. Then I went home and lit my own desk with a $12 bulb from a hardware store. That gap is the company."</div>
+  <div class="founder">
+    <h4>Dr. Nadia Okonjo — Co-founder, Chief Science Officer</h4>
+    <p>Circadian rhythm researcher. Eleven years at the Wexler University Sleep Lab studying light exposure and sleep onset in shift workers before starting Lumio.</p>
+  </div>
+  <div class="founder">
+    <h4>Theo Brandt — Co-founder, Head of Design</h4>
+    <p>Industrial designer. Previously designed audio hardware. Believes a light you have to hide is a failed product.</p>
+  </div>
+</section>
+
+<section id="press">
+  <h2>Press &amp; recognition</h2>
+  <div class="article"><div class="date">June 2025</div>
+  <h4>Lumio passes 40,000 customers</h4>
+  <p>68% of buyers work from home three or more days a week; 71% use their light six or more hours a day; repeat purchase rate stands at 22%.</p></div>
+
+  <div class="article"><div class="date">February 2025</div>
+  <h4>Arc named to Dwelling Magazine's Design 50</h4>
+  <p>Cited for "restraint in a category that has none."</p></div>
+
+  <div class="article"><div class="date">September 2024</div>
+  <h4>Wexler University Sleep Lab publishes Lumio study results</h4>
+  <p>A six-week study of 94 remote workers found the tunable-schedule group fell asleep 31% faster on evenings they worked past 8 PM, compared to a control group on fixed-temperature lighting. Self-reported afternoon alertness improved on 4 of 5 measures. The study was funded in part by Lumio.</p></div>
+
+  <div class="article"><div class="date">March 2022</div>
+  <h4>Lumio launches: smart lighting for every room</h4>
+  <p>"We're bringing 16 million colors and effortless app control to every room of the house," said co-founder Theo Brandt at launch. "Movie night, dinner party, kids' bedtime — Lumio does all of it." The Arc debuted at $149.</p></div>
+</section>
+
+<footer>This is a fictional company created for instructional use.</footer>
+
+</body>
+</html>

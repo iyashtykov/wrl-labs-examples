@@ -1,0 +1,1 @@
+Five slots filled · point of difference survives the competitor test · reason to believe is a specific fact, not an adjective · every claim traces to something you captured · value proposition reads like a customer wrote it.

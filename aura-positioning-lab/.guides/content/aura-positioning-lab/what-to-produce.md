@@ -1,0 +1,1 @@
+A **positioning statement**, a **value proposition**, and a short **rationale** for why it differentiates Aura. Your evidence trail goes with them: every claim in the Workbench is linked to the notes you saved from the site. The grader also reads your conversation with the Assistant to see whether you really iterated.

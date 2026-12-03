@@ -1,0 +1,16 @@
+{
+  "id" : "anchor",
+  "title" : "This happens",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "page",
+    "chapter" : "examples",
+    "prototype_id" : "io.anchor",
+    "leak_class" : "L0",
+    "type" : "case-anchor",
+    "channel" : "console",
+    "vehicle" : "console-debrief",
+    "beat" : "debrief",
+    "gate" : "ev.submitted"
+  }
+}

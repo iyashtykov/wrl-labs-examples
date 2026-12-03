@@ -1,0 +1,6 @@
+{
+  "id" : "meridian-ratio-analysis",
+  "title" : "The Outdoor & Apparel Screen",
+  "type" : "chapter",
+  "order" : [ "orientation-where", "orientation-desktop", "orientation-reference", "about-this-lab", "statements-nonstandard", "statements-read-first", "ratio-formula-constraint", "compute-vs-analyze", "grid-leverage-scope", "grid-interpretation-column", "grid-guiding-questions", "challenge-not-agreement", "challenge-elements", "reconcile-method", "reconcile-cause-symptom", "memo-required-parts", "memo-selfcheck" ]
+}

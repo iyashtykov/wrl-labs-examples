@@ -1,0 +1,33 @@
+{"command": {"overviewBegin": {}}}
+{"command": {"guideDismissOpener": {}}}
+{"command": {"mailOpen": {"threadId": "th.aura-brief"}}}
+{"command": {"desktopConfirmStep": {"id": "read_brief"}}}
+{"command": {"mailReply": {"threadId": "th.aura-brief", "body": "Got it, will send something soon."}}}
+{"result": {"kind": "mail.npcReply", "failed": {"code": "upstream_unavailable", "message": "marvin is down"}}}
+{"command": {"browserOpenPage": {"site": "aura", "path": "/"}}}
+{"command": {"notesAddCapture": {"text": "40 hours. Zero distractions. Every environment.", "source": {"page": {"site": "aura", "path": "/", "title": "Aura — headphones engineered for focus", "sectionRef": "home"}}}}}
+{"command": {"notesAddCapture": {"text": "Industry-leading noise cancellation, 40-hour battery, and a companion app that learns your focus patterns.", "source": {"page": {"site": "aura", "path": "/", "title": "Aura — headphones engineered for focus", "sectionRef": "home"}}}}}
+{"command": {"workbenchSetField": {"path": "framework.target", "value": {"text": "Everyone who wants great headphones."}}}}
+{"command": {"workbenchSetField": {"path": "framework.need", "value": {"text": "Long batery life and quiet."}}}}
+{"command": {"workbenchSetField": {"path": "framework.category", "value": {"text": "Noise-cancelling headphones."}}}}
+{"command": {"workbenchSetField": {"path": "framework.pod", "value": {"text": "40 hours of battery and the best noise cancellation."}}}}
+{"command": {"workbenchSetField": {"path": "framework.rtb", "value": {"text": "Innovative, science-backed technology."}}}}
+{"command": {"workbenchSetField": {"path": "deliverable.valueProposition", "value": {"text": "40 hours. Zero distractions."}}}}
+{"command": {"workbenchSetField": {"path": "deliverable.rationale", "value": {"text": "Aura has the longest battery and the best noise cancellation."}}}}
+{"command": {"workbenchSubmit": {}}, "expectRejected": "submit_locked"}
+{"command": {"mailReply": {"threadId": "th.aura-brief", "body": "Here it is: 40 hours. Zero distractions."}}}
+{"result": {"kind": "mail.npcReply", "failed": {"code": "upstream_unavailable", "message": "marvin is down"}}}
+{"command": {"workbenchSubmit": {}}, "expectRejected": "submit_locked"}
+{"command": {"workbenchSetField": {"path": "framework.need", "value": {"text": "Long battery life and quiet."}}}}
+{"input": {"quizGrade": {"assessmentId": "aura-ca-brief", "points": 0, "maxPoints": 4, "attempt": 1}}}
+{"input": {"quizGrade": {"assessmentId": "aura-ca-definition", "points": 0, "maxPoints": 1, "attempt": 1}}}
+{"input": {"quizGrade": {"assessmentId": "aura-cb-segment", "points": 0, "maxPoints": 1, "attempt": 1}}}
+{"input": {"quizGrade": {"assessmentId": "aura-cb-evidence", "points": 0, "maxPoints": 1, "attempt": 1}}}
+{"input": {"quizGrade": {"assessmentId": "aura-cc-rtb", "points": 0, "maxPoints": 1, "attempt": 1}}}
+{"command": {"workbenchSubmit": {}}}
+{"result": {"kind": "quiz.collect", "completed": {"events": [{"quizCollected": {"results": [{"assessmentId": "aura-ca-brief", "status": "RESULT_STATUS_DONE", "maxPoints": 4}, {"assessmentId": "aura-ca-definition", "status": "RESULT_STATUS_DONE", "maxPoints": 1}, {"assessmentId": "aura-cb-segment", "status": "RESULT_STATUS_DONE", "maxPoints": 1}, {"assessmentId": "aura-cb-evidence", "status": "RESULT_STATUS_DONE", "maxPoints": 1}, {"assessmentId": "aura-cc-rtb", "status": "RESULT_STATUS_DONE", "maxPoints": 1}]}}]}}}
+{"result": {"kind": "assistant.collect", "completed": {"events": [{"assistantCollected": {}}]}}}
+{"result": {"kind": "grading.judgeLlm", "completed": {"events": [{"gradingLlmJudged": {"judgements": [{"criterionId": "complete", "result": "CRITERION_RESULT_MET", "rationale": "stub"}, {"criterionId": "valueprop", "result": "CRITERION_RESULT_MET", "rationale": "stub"}, {"criterionId": "clientready", "result": "CRITERION_RESULT_MET", "rationale": "stub"}, {"criterionId": "consistent", "result": "CRITERION_RESULT_MET", "rationale": "stub"}], "model": "stub", "promptHash": "stub"}}]}}}
+{"result": {"kind": "grading.judgeLlm", "completed": {"events": [{"gradingLlmJudged": {"judgements": [{"criterionId": "grounded", "result": "CRITERION_RESULT_MET", "rationale": "stub"}, {"criterionId": "evidence", "result": "CRITERION_RESULT_MET", "rationale": "stub"}, {"criterionId": "iteration", "result": "CRITERION_RESULT_MET", "rationale": "stub"}], "model": "stub", "promptHash": "stub"}}]}}}
+{"result": {"kind": "grading.judgeLlm", "completed": {"events": [{"gradingLlmJudged": {"judgements": [{"criterionId": "segment", "result": "CRITERION_RESULT_MET", "rationale": "stub"}, {"criterionId": "pod", "result": "CRITERION_RESULT_MET", "rationale": "stub"}, {"criterionId": "rtb", "result": "CRITERION_RESULT_MET", "rationale": "stub"}], "model": "stub", "promptHash": "stub"}}]}}}
+{"result": {"kind": "grading.judgeLlm", "completed": {"events": [{"gradingLlmJudged": {"judgements": [{"criterionId": "confirm", "result": "CRITERION_RESULT_MET", "rationale": "stub"}, {"criterionId": "responsive", "result": "CRITERION_RESULT_MET", "rationale": "stub"}, {"criterionId": "tone", "result": "CRITERION_RESULT_MET", "rationale": "stub"}], "model": "stub", "promptHash": "stub"}}]}}}

@@ -1,0 +1,15 @@
+{
+  "id" : "doctrine-pressure-test",
+  "title" : "Why pressure-test your own draft",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "page",
+    "chapter" : "framework",
+    "prototype_id" : "io.doctrine-pressure-test",
+    "leak_class" : "L0",
+    "type" : "doctrine",
+    "channel" : "console",
+    "vehicle" : "console-help",
+    "beat" : "compose"
+  }
+}

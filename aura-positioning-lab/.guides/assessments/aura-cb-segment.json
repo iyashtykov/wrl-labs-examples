@@ -1,0 +1,22 @@
+{
+  "type": "multiple-choice",
+  "taskId": "aura-cb-segment",
+  "source": {
+    "name": "Target segment",
+    "showName": true,
+    "instructions": "Which target segment does the evidence on Aura's site best support?",
+    "guidance": "Look for the people who appear in both Reviews and Press — Press has a customer profile and a study. The gaming complaints are loud, but loud isn't the same as supported.",
+    "showGuidanceAfterResponseOption": { "type": "Attempts", "passedFrom": 2 },
+    "showExpectedAnswerOption": { "type": "Never" },
+    "points": 1,
+    "maxAttemptsCount": 0,
+    "multipleResponse": false,
+    "isRandomized": false,
+    "answers": [
+      { "_id": "a", "correct": false, "answer": "Gamers who want low-latency audio and surround sound." },
+      { "_id": "b", "correct": false, "answer": "Audiophiles who want studio-grade sound quality." },
+      { "_id": "c", "correct": true, "answer": "Knowledge workers in open or noisy environments who need sustained focus." },
+      { "_id": "d", "correct": false, "answer": "Commuters and students who want long battery life." }
+    ]
+  }
+}

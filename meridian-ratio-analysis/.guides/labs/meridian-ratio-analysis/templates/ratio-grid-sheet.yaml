@@ -1,0 +1,560 @@
+sheets:
+  - id: analysis
+    name: Analysis
+    columns: 4
+    rows: 50
+    column_widths:
+      A: 340
+      B: 150
+      C: 150
+      D: 150
+    cells:
+      - ref: A1
+        value: INCOME STATEMENT (in $000s)
+        locked: true
+      - ref: B1
+        value: Ridgeline Outfitters
+        locked: true
+      - ref: C1
+        value: Kestrel Athletic
+        locked: true
+      - ref: D1
+        value: Basalt Goods
+        locked: true
+      - ref: A2
+        value: Revenue
+        locked: true
+      - ref: B2
+        value: 96500
+        locked: true
+        format: number
+      - ref: C2
+        value: 84200
+        locked: true
+        format: number
+      - ref: D2
+        value: 71800
+        locked: true
+        format: number
+      - ref: A3
+        value: Cost of goods sold / cost of revenue
+        locked: true
+      - ref: B3
+        value: 55000
+        locked: true
+        format: number
+      - ref: C3
+        value: 42900
+        locked: true
+        format: number
+      - ref: D3
+        value: 45400
+        locked: true
+        format: number
+      - ref: A4
+        value: Gross profit
+        locked: true
+      - ref: B4
+        value: 41500
+        locked: true
+        format: number
+      - ref: C4
+        value: 41300
+        locked: true
+        format: number
+      - ref: D4
+        value: 26400
+        locked: true
+        format: number
+      - ref: A5
+        value: Operating expenses
+        locked: true
+      - ref: B5
+        value: 29800
+        locked: true
+        format: number
+      - ref: C5
+        value: 30100
+        locked: true
+        format: number
+      - ref: D5
+        value: 21900
+        locked: true
+        format: number
+      - ref: A6
+        value: Operating income
+        locked: true
+      - ref: B6
+        value: 11700
+        locked: true
+        format: number
+      - ref: C6
+        value: 11200
+        locked: true
+        format: number
+      - ref: D6
+        value: 4500
+        locked: true
+        format: number
+      - ref: A7
+        value: Gain on sale of facility
+        locked: true
+      - ref: B7
+        value: 0
+        locked: true
+        format: number
+      - ref: C7
+        value: 6800
+        locked: true
+        format: number
+      - ref: D7
+        value: 0
+        locked: true
+        format: number
+      - ref: A8
+        value: Interest expense
+        locked: true
+      - ref: B8
+        value: 1400
+        locked: true
+        format: number
+      - ref: C8
+        value: 3900
+        locked: true
+        format: number
+      - ref: D8
+        value: 300
+        locked: true
+        format: number
+      - ref: A9
+        value: Pre-tax income
+        locked: true
+      - ref: B9
+        value: 10300
+        locked: true
+        format: number
+      - ref: C9
+        value: 14100
+        locked: true
+        format: number
+      - ref: D9
+        value: 4200
+        locked: true
+        format: number
+      - ref: A10
+        value: Income tax
+        locked: true
+      - ref: B10
+        value: 2400
+        locked: true
+        format: number
+      - ref: C10
+        value: 3100
+        locked: true
+        format: number
+      - ref: D10
+        value: 1000
+        locked: true
+        format: number
+      - ref: A11
+        value: Net income
+        locked: true
+      - ref: B11
+        value: 7900
+        locked: true
+        format: number
+      - ref: C11
+        value: 11000
+        locked: true
+        format: number
+      - ref: D11
+        value: 3200
+        locked: true
+        format: number
+      - ref: A13
+        value: "Note 4 (Kestrel Athletic): Other income includes a one-time gain of $6,800k on the sale of the Fenton Road distribution center in Q2. The facility is now leased back under a seven-year agreement."
+        locked: true
+      - ref: A14
+        value: "Kestrel labels this line \"Cost of revenue\"; Ridgeline and Basalt use \"Cost of goods sold.\" Statements are shown as received, not standardized."
+        locked: true
+      - ref: A16
+        value: BALANCE SHEET (in $000s)
+        locked: true
+      - ref: A17
+        value: Cash and equivalents
+        locked: true
+      - ref: B17
+        value: 8600
+        locked: true
+        format: number
+      - ref: C17
+        value: 2100
+        locked: true
+        format: number
+      - ref: D17
+        value: 14200
+        locked: true
+        format: number
+      - ref: A18
+        value: Accounts receivable
+        locked: true
+      - ref: B18
+        value: 11200
+        locked: true
+        format: number
+      - ref: C18
+        value: 9800
+        locked: true
+        format: number
+      - ref: D18
+        value: 7600
+        locked: true
+        format: number
+      - ref: A19
+        value: Inventory
+        locked: true
+      - ref: B19
+        value: 12900
+        locked: true
+        format: number
+      - ref: C19
+        value: 14600
+        locked: true
+        format: number
+      - ref: D19
+        value: 18900
+        locked: true
+        format: number
+      - ref: A20
+        value: Prepaid expenses
+        locked: true
+      - ref: B20
+        value: 1100
+        locked: true
+        format: number
+      - ref: C20
+        value: 900
+        locked: true
+        format: number
+      - ref: D20
+        value: 800
+        locked: true
+        format: number
+      - ref: A21
+        value: Total current assets
+        locked: true
+      - ref: B21
+        value: 33800
+        locked: true
+        format: number
+      - ref: C21
+        value: 27400
+        locked: true
+        format: number
+      - ref: D21
+        value: 41500
+        locked: true
+        format: number
+      - ref: A22
+        value: "Property, plant & equipment, net"
+        locked: true
+      - ref: B22
+        value: 24500
+        locked: true
+        format: number
+      - ref: C22
+        value: 31000
+        locked: true
+        format: number
+      - ref: D22
+        value: 16800
+        locked: true
+        format: number
+      - ref: A23
+        value: Intangible assets
+        locked: true
+      - ref: B23
+        value: 3600
+        locked: true
+        format: number
+      - ref: C23
+        value: 8200
+        locked: true
+        format: number
+      - ref: D23
+        value: 900
+        locked: true
+        format: number
+      - ref: A24
+        value: Other long-term assets
+        locked: true
+      - ref: B24
+        value: 1100
+        locked: true
+        format: number
+      - ref: C24
+        value: 1400
+        locked: true
+        format: number
+      - ref: D24
+        value: 800
+        locked: true
+        format: number
+      - ref: A25
+        value: Total assets
+        locked: true
+      - ref: B25
+        value: 63000
+        locked: true
+        format: number
+      - ref: C25
+        value: 68000
+        locked: true
+        format: number
+      - ref: D25
+        value: 60000
+        locked: true
+        format: number
+      - ref: A26
+        value: Accounts payable
+        locked: true
+      - ref: B26
+        value: 10300
+        locked: true
+        format: number
+      - ref: C26
+        value: 12400
+        locked: true
+        format: number
+      - ref: D26
+        value: 7100
+        locked: true
+        format: number
+      - ref: A27
+        value: Accrued liabilities
+        locked: true
+      - ref: B27
+        value: 4900
+        locked: true
+        format: number
+      - ref: C27
+        value: 5200
+        locked: true
+        format: number
+      - ref: D27
+        value: 3400
+        locked: true
+        format: number
+      - ref: A28
+        value: Short-term debt
+        locked: true
+      - ref: B28
+        value: 1200
+        locked: true
+        format: number
+      - ref: C28
+        value: 9800
+        locked: true
+        format: number
+      - ref: D28
+        value: 0
+        locked: true
+        format: number
+      - ref: A29
+        value: Current portion of long-term debt
+        locked: true
+      - ref: B29
+        value: 1600
+        locked: true
+        format: number
+      - ref: C29
+        value: 4600
+        locked: true
+        format: number
+      - ref: D29
+        value: 500
+        locked: true
+        format: number
+      - ref: A30
+        value: Total current liabilities
+        locked: true
+      - ref: B30
+        value: 18000
+        locked: true
+        format: number
+      - ref: C30
+        value: 32000
+        locked: true
+        format: number
+      - ref: D30
+        value: 11000
+        locked: true
+        format: number
+      - ref: A31
+        value: Long-term debt
+        locked: true
+      - ref: B31
+        value: 11400
+        locked: true
+        format: number
+      - ref: C31
+        value: 21500
+        locked: true
+        format: number
+      - ref: D31
+        value: 3800
+        locked: true
+        format: number
+      - ref: A32
+        value: Other long-term liabilities
+        locked: true
+      - ref: B32
+        value: 1600
+        locked: true
+        format: number
+      - ref: C32
+        value: 1500
+        locked: true
+        format: number
+      - ref: D32
+        value: 1200
+        locked: true
+        format: number
+      - ref: A33
+        value: Total liabilities
+        locked: true
+      - ref: B33
+        value: 31000
+        locked: true
+        format: number
+      - ref: C33
+        value: 55000
+        locked: true
+        format: number
+      - ref: D33
+        value: 16000
+        locked: true
+        format: number
+      - ref: A34
+        value: Total equity
+        locked: true
+      - ref: B34
+        value: 32000
+        locked: true
+        format: number
+      - ref: C34
+        value: 13000
+        locked: true
+        format: number
+      - ref: D34
+        value: 44000
+        locked: true
+        format: number
+      - ref: A36
+        value: "RATIO ANALYSIS — write each cell as a formula referencing the rows above (e.g. =B21/B30), not a typed number."
+        locked: true
+      - ref: A37
+        value: Current ratio — total current assets ÷ total current liabilities
+        locked: true
+      - ref: A38
+        value: Quick ratio — (total current assets − inventory) ÷ total current liabilities
+        locked: true
+      - ref: A39
+        value: Gross margin — gross profit ÷ revenue
+        locked: true
+      - ref: A40
+        value: Operating margin — operating income ÷ revenue
+        locked: true
+      - ref: A41
+        value: Net margin — net income ÷ revenue
+        locked: true
+      - ref: A42
+        value: Return on equity (ROE) — net income ÷ total equity
+        locked: true
+      - ref: A43
+        value: Return on assets (ROA) — net income ÷ total assets
+        locked: true
+      - ref: A44
+        value: Debt-to-equity — (short-term debt + current portion of long-term debt + long-term debt) ÷ total equity
+        locked: true
+      - ref: A45
+        value: Total liabilities to equity — total liabilities ÷ total equity
+        locked: true
+      - ref: A46
+        value: Inventory turnover — cost of goods sold ÷ inventory
+        locked: true
+      - ref: B37
+        format: number
+      - ref: C37
+        format: number
+      - ref: D37
+        format: number
+      - ref: B38
+        format: number
+      - ref: C38
+        format: number
+      - ref: D38
+        format: number
+      - ref: B39
+        format: percent
+      - ref: C39
+        format: percent
+      - ref: D39
+        format: percent
+      - ref: B40
+        format: percent
+      - ref: C40
+        format: percent
+      - ref: D40
+        format: percent
+      - ref: B41
+        format: percent
+      - ref: C41
+        format: percent
+      - ref: D41
+        format: percent
+      - ref: B42
+        format: percent
+      - ref: C42
+        format: percent
+      - ref: D42
+        format: percent
+      - ref: B43
+        format: percent
+      - ref: C43
+        format: percent
+      - ref: D43
+        format: percent
+      - ref: B44
+        format: number
+      - ref: C44
+        format: number
+      - ref: D44
+        format: number
+      - ref: B45
+        format: number
+      - ref: C45
+        format: number
+      - ref: D45
+        format: number
+      - ref: B46
+        format: number
+      - ref: C46
+        format: number
+      - ref: D46
+        format: number
+      - ref: A48
+        value: EARNINGS-QUALITY ADJUSTMENT
+        locked: true
+      - ref: A49
+        value: "Strip the one-time gain out of pre-tax income, apply the same effective tax rate the statement implies, then divide by revenue. Zero adjustment where a company has no such gain."
+        locked: true
+      - ref: A50
+        value: "Net margin, one-time gain removed"
+        locked: true
+      - ref: B50
+        format: percent
+      - ref: C50
+        format: percent
+      - ref: D50
+        format: percent

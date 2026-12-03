@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aura — headphones engineered for focus</title>
+<style>
+  body { font-family: -apple-system, Helvetica, Arial, sans-serif; max-width: 780px; margin: 0 auto; padding: 32px 20px 80px; color: #16181d; line-height: 1.55; }
+  nav { display: flex; gap: 18px; flex-wrap: wrap; border-bottom: 1px solid #ddd; padding-bottom: 12px; margin-bottom: 32px; }
+  nav a { color: #16181d; text-decoration: none; font-weight: 600; font-size: 14px; }
+  .brand { font-weight: 800; letter-spacing: .14em; margin-right: 12px; }
+  .eyebrow, .kicker { text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 700; color: #5b6170; margin-bottom: 4px; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 4px 0 10px; }
+  h2 { font-size: 22px; margin-top: 48px; border-top: 1px solid #eee; padding-top: 28px; }
+  .lede { font-size: 17px; color: #3d424d; }
+  .specs { display: flex; gap: 18px; flex-wrap: wrap; margin: 22px 0; }
+  .spec { background: #f3f4f6; padding: 10px 16px; border-radius: 8px; font-size: 14px; }
+  .spec b { display: block; font-size: 18px; }
+  .hero-img, .prod-img { width: 100%; border-radius: 10px; margin: 18px 0; }
+  .prod { border: 1px solid #eee; border-radius: 10px; padding: 18px; margin: 16px 0; }
+  .prod h3 { margin: 0 0 6px; }
+  .price { color: #3d5a00; font-weight: 700; }
+  .badge { display: inline-block; background: #eef1f5; border-radius: 999px; padding: 2px 10px; font-size: 12px; margin-right: 6px; }
+  .badge.hi { background: #e3f7b5; }
+  .sci-block { background: #f7f8fa; border-radius: 10px; padding: 16px 18px; margin: 16px 0; }
+  .tag { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: #5b6170; font-weight: 700; }
+  .fine { font-size: 12px; color: #80858f; margin-top: 18px; }
+  .rsum { font-size: 15px; margin-bottom: 6px; }
+  .rsum b { font-size: 26px; margin-right: 8px; }
+  .review { border-bottom: 1px solid #eee; padding: 16px 0; }
+  .review .meta { font-size: 13px; color: #5b6170; margin-bottom: 4px; }
+  .stars { color: #b8860b; }
+  blockquote { font-style: italic; border-left: 3px solid #ddd; padding-left: 14px; margin: 18px 0; }
+  .founder { margin: 20px 0; }
+  .founder h3 { margin-bottom: 2px; font-size: 16px; }
+  .press { border: 1px solid #eee; border-radius: 10px; padding: 16px 18px; margin: 14px 0; }
+  .press .date { font-size: 12px; color: #80858f; }
+  .press h3 { margin: 4px 0 6px; font-size: 17px; }
+  footer { margin-top: 60px; font-size: 12px; color: #999; border-top: 1px solid #eee; padding-top: 16px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="brand">AURA</span>
+  <a href="https://aura.example/">Home</a>
+  <a href="https://aura.example/products">Products</a>
+  <a href="https://aura.example/research">The Research</a>
+  <a href="https://aura.example/reviews">Reviews</a>
+  <a href="https://aura.example/about">About</a>
+  <a href="https://aura.example/press">Press</a>
+</nav>
+
+<section id="home">
+  <p class="eyebrow">Headphones engineered for focus</p>
+  <h1>40 hours. Zero distractions. Every environment.</h1>
+  <p class="lede">Industry-leading noise cancellation, 40-hour battery, and a companion app that learns your focus patterns. Block the world. Do the work.</p>
+  <img class="hero-img" src="{{asset:sites/aura/img/headphone1.webp}}" alt="Aura Pro headphones on a stand">
+  <p class="kicker">Why Aura</p>
+  <h3>Noise cancellation built around how you work, not how you listen</h3>
+  <p>Most headphones cancel noise as a feature. Aura cancels noise as a system — adapting to your environment in real time, preserving the frequencies that keep you alert, and cutting the ones that break your concentration. The result isn't just quiet. It's a different quality of attention.</p>
+  <p>Works with the Aura Focus app on iOS and Android. Pairs with your calendar to activate deep-work mode automatically.</p>
+  <div class="specs">
+    <div class="spec"><b>40 hrs</b>Battery life (ANC on)</div>
+    <div class="spec"><b>-42 dB</b>Peak noise reduction</div>
+    <div class="spec"><b>35,000+</b>Customers since 2023</div>
+    <div class="spec"><b>4.4 / 5</b>Average review score</div>
+  </div>
+  <div class="prod">
+    <p class="kicker">Featured</p>
+    <h3>The Aura Pro — <span class="price">$299</span></h3>
+    <p>Our flagship. Adaptive ANC, 40-hour battery, and a Focus Score that tracks your concentration across every session.</p>
+  </div>
+</section>
+
+<section id="products">
+  <h2>Three headphones. One focus system.</h2>
+
+  <div class="prod">
+    <img class="prod-img" src="{{asset:sites/aura/img/headphone1.webp}}" alt="Aura Pro in matte black on a stand">
+    <h3>Aura Pro — <span class="price">$299</span></h3>
+    <p>Flagship over-ear with adaptive ANC and full Focus System integration.</p>
+    <ul>
+      <li>Adaptive ANC: up to -42 dB, environment-aware</li>
+      <li>40-hour battery with ANC on (60 hrs ANC off)</li>
+      <li>Focus Score — session-by-session concentration tracking</li>
+      <li>Calendar sync: auto-activates deep-work mode</li>
+      <li>Transparency mode with voice pass-through</li>
+      <li>USB-C + 3.5mm; multipoint Bluetooth 5.3</li>
+    </ul>
+    <span class="badge hi">Best for deep work</span><span class="badge">Over-ear</span><span class="badge">Wireless</span>
+  </div>
+
+  <div class="prod">
+    <img class="prod-img" src="{{asset:sites/aura/img/headphone2.webp}}" alt="Aura Air in white on a wooden stand">
+    <h3>Aura Air — <span class="price">$199</span></h3>
+    <p>Lightweight over-ear for all-day wear. Same ANC engine, streamlined Focus features.</p>
+    <ul>
+      <li>Adaptive ANC: up to -38 dB</li>
+      <li>32-hour battery with ANC on</li>
+      <li>Focus Score (session tracking, no calendar sync)</li>
+      <li>Foldable design, travel pouch included</li>
+      <li>USB-C; multipoint Bluetooth 5.3</li>
+    </ul>
+    <span class="badge hi">Best for travel</span><span class="badge">Over-ear</span><span class="badge">Foldable</span>
+  </div>
+
+  <div class="prod">
+    <img class="prod-img" src="{{asset:sites/aura/img/headphone3.webp}}" alt="Aura Go worn by a student on campus">
+    <h3>Aura Go — <span class="price">$129</span></h3>
+    <p>On-ear for commuters and students. ANC without the Focus System.</p>
+    <ul>
+      <li>Standard ANC: up to -28 dB</li>
+      <li>24-hour battery with ANC on</li>
+      <li>No Focus Score or calendar integration</li>
+      <li>Compact, lightweight (195g)</li>
+      <li>USB-C charging</li>
+    </ul>
+    <span class="badge hi">Best for commuting</span><span class="badge">On-ear</span><span class="badge">Compact</span>
+  </div>
+
+  <p class="fine">All products ship with a 60-day return window and a 2-year warranty. Free shipping in the US and Canada.</p>
+</section>
+
+<section id="research">
+  <h2>What noise actually does to your brain — and what we do about it</h2>
+  <p>Cognitive science has known for decades that irrelevant background sound degrades working memory and task-switching performance. The mechanism isn't volume — it's unpredictability. A sudden voice, a door slam, a notification ping: each one triggers an involuntary orienting response that costs you 20–30 seconds of focused attention to recover from.</p>
+  <p>Most noise-cancelling headphones address volume. Aura addresses unpredictability. The adaptive ANC engine samples the acoustic environment 48,000 times per second and applies targeted cancellation to the frequency bands most associated with involuntary attention capture — primarily the 500 Hz–4 kHz range where human speech and sudden transients live.</p>
+  <div class="sci-block">
+    <span class="tag">Core mechanism</span>
+    <h3>Adaptive vs. fixed ANC</h3>
+    <p>Fixed ANC applies the same cancellation profile regardless of environment. It works well in steady noise (airplane engines, HVAC) and poorly in variable noise (open offices, cafés). Aura's adaptive engine re-profiles every 200ms, which is why it outperforms fixed-ANC competitors in the environments where knowledge workers actually spend their time.</p>
+  </div>
+  <div class="sci-block">
+    <span class="tag">Focus Score</span>
+    <h3>Measuring what you can't see</h3>
+    <p>The Focus Score uses session length, interruption events (moments when you pause or remove the headphones), and self-reported ratings to build a personal baseline. Over time it surfaces patterns: which environments, times of day, and session lengths produce your best work. It doesn't tell you what to do. It shows you what's already working.</p>
+  </div>
+  <div class="specs">
+    <div class="spec"><b>48,000×/s</b>ANC environment sampling rate</div>
+    <div class="spec"><b>200 ms</b>Adaptive re-profile interval</div>
+    <div class="spec"><b>500–4k Hz</b>Primary cancellation band</div>
+    <div class="spec"><b>23 min</b>Avg. focus recovery time saved per session (Harwick study)</div>
+  </div>
+  <p class="fine">Aura headphones are consumer electronics. Focus Score data is stored locally and is not shared with third parties. The Harwick Institute study was funded in part by Aura.</p>
+</section>
+
+<section id="reviews">
+  <h2>What customers say</h2>
+  <p class="rsum"><b>4.4</b><span class="stars" role="img" aria-label="4.5 out of 5 stars">★★★★½</span> 2,214 verified reviews · showing the 17 most recent</p>
+
+  <article class="review"><div class="meta"><b>Tariq O.</b> · <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> · Verified buyer · Pro · Sep 2026</div>
+    <p>I'm a software engineer in an open office. I've tried four pairs of noise-cancelling headphones in three years. The Aura Pro is the first one where I actually forget I'm wearing it. My afternoon output is measurably different.</p></article>
+  <article class="review"><div class="meta"><b>Simone B.</b> · <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> · Verified buyer · Pro · Sep 2026</div>
+    <p>I write for a living. The Focus Score showed me something I didn't know: I do my best work between 9 and 11 AM in sessions under 90 minutes. I've restructured my whole day around that. The headphones paid for themselves in the first week.</p></article>
+  <article class="review"><div class="meta"><b>Darius K.</b> · <span class="stars" role="img" aria-label="3 out of 5 stars">★★★☆☆</span> · Verified buyer · Pro · Sep 2026</div>
+    <p>Sound quality is fine but I was expecting something closer to audiophile-grade for $299. The ANC is genuinely impressive. The audio tuning feels like an afterthought. If you're buying these to listen to music, look elsewhere.</p></article>
+  <article class="review"><div class="meta"><b>Yuki M.</b> · <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> · Verified buyer · Air · Aug 2026</div>
+    <p>I'm a UX researcher. I do six to eight hours of focused reading and synthesis work every day. The Air is light enough that I forget it's there. My team noticed I stopped asking them to keep it down.</p></article>
+  <article class="review"><div class="meta"><b>Preethi R.</b> · <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> · Verified buyer · Pro · Aug 2026</div>
+    <p>Financial analyst. Earnings season means twelve-hour days in a noisy trading floor environment. I used to lose two hours a day to interruptions. I don't anymore. That's not a small thing.</p></article>
+  <article class="review"><div class="meta"><b>Jake S.</b> · <span class="stars" role="img" aria-label="3 out of 5 stars">★★★☆☆</span> · Verified buyer · Go · Aug 2026</div>
+    <p>No EQ, no gaming mode, no low-latency option. For gaming these are basically useless — the audio lag is noticeable. Great for calls and commuting, wrong tool for my setup.</p></article>
+  <article class="review"><div class="meta"><b>Amara L.</b> · <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> · Verified buyer · Pro · Jul 2026</div>
+    <p>I'm a PhD student. I work in a shared grad student office that sounds like a coffee shop on a bad day. The Pro is the reason I finished my dissertation chapter last month instead of next month.</p></article>
+  <article class="review"><div class="meta"><b>Connor M.</b> · <span class="stars" role="img" aria-label="2 out of 5 stars">★★☆☆☆</span> · Verified buyer · Air · Jul 2026</div>
+    <p>I wanted these for gaming and music production. The ANC is great but the sound stage is too narrow and there's no way to connect them to my DAC. Returning them. Not the right tool.</p></article>
+  <article class="review"><div class="meta"><b>Fatima A.</b> · <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> · Verified buyer · Pro · Jul 2026</div>
+    <p>Consultant, I work from hotel rooms and airport lounges three days a week. The 40-hour battery means I've stopped carrying a charging cable for my headphones. The ANC in airports is genuinely different from anything I've used before.</p></article>
+  <article class="review"><div class="meta"><b>Leo T.</b> · <span class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</span> · Verified buyer · Pro · Jun 2026</div>
+    <p>Architect. I do long stretches of CAD work that require real concentration. The Focus Score is the feature I didn't know I needed — it confirmed that my 'productive' afternoons were actually my worst sessions. Docked a star because the app is a bit clunky.</p></article>
+  <article class="review"><div class="meta"><b>Nadia W.</b> · <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> · Verified buyer · Go · Jun 2026</div>
+    <p>Nursing student. I study in the hospital break room between shifts. The Go blocks enough noise that I can actually retain what I'm reading. At $129 it's the best study investment I've made.</p></article>
+  <article class="review"><div class="meta"><b>Raj P.</b> · <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> · Verified buyer · Air · Jun 2026</div>
+    <p>I manage a remote team and I'm on calls for four hours a day. The Air is comfortable enough to wear all day and the mic quality is good enough that people stopped asking me to repeat myself. That's the whole job.</p></article>
+  <article class="review"><div class="meta"><b>Zoe H.</b> · <span class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</span> · Verified buyer · Pro · May 2026</div>
+    <p>I'm a data scientist. I track my deep work hours obsessively. Since switching to the Pro my average uninterrupted session went from 47 minutes to 71 minutes. The Focus Score confirmed it — I didn't have to take it on faith.</p></article>
+  <article class="review"><div class="meta"><b>Tyler B.</b> · <span class="stars" role="img" aria-label="3 out of 5 stars">★★★☆☆</span> · Verified buyer · Go · May 2026</div>
+    <p>Bought these for the gym and they're fine but overkill. The ANC is too aggressive for outdoor runs — I couldn't hear traffic. Transparency mode helps but it's not great. Good office headphones, wrong choice for me.</p></article>
+  <article class="review"><div class="meta"><b>Ingrid S.</b> · <span class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</span> · Verified buyer · Air · May 2026</div>
+    <p>I'm a translator. I work in three languages simultaneously and I need to be able to hear myself think. The Air is the first pair of headphones I've owned where I can work for six hours without a headache. The weight distribution is genuinely different.</p></article>
+  <article class="review"><div class="meta"><b>Marcus D.</b> · <span class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</span> · Verified buyer · Pro · Apr 2026</div>
+    <p>Content strategist, fully remote. I live in a small apartment with two roommates. The Pro turned my kitchen table into a real workspace. I stopped renting desk space at a coworking spot — that's $200 a month I'm not spending.</p></article>
+  <article class="review"><div class="meta"><b>Chloe F.</b> · <span class="stars" role="img" aria-label="4 out of 5 stars">★★★★☆</span> · Verified buyer · Air · Apr 2026</div>
+    <p>I bought the Air for my college commute and ended up using it almost entirely for studying. The ANC on the subway is impressive. Wish the Focus Score synced with my calendar automatically — that's a Pro-only feature apparently.</p></article>
+</section>
+
+<section id="about">
+  <h2>We believe the right environment changes what you're capable of.</h2>
+  <p>Aura was founded in 2022 in Austin, Texas. We make headphones for people who take their work seriously — not as a status symbol, but as a tool. Every decision we make starts with one question: does this help someone do their best thinking?</p>
+  <p>We're a team of 41. We design in Austin, manufacture with a partner in South Korea, and ship from a warehouse in Tennessee. Our support team answers every ticket within 24 hours.</p>
+  <img class="prod-img" src="{{asset:sites/aura/img/headphone2.webp}}" alt="Aura Air in a calm home workspace">
+  <blockquote>I spent eight years studying how acoustic environments affect cognitive performance. Then I watched my own team lose hours every day to open-office noise. That gap is the company.</blockquote>
+  <div class="founder">
+    <h3>Dr. Priya Mehta — Co-founder, Chief Science Officer</h3>
+    <p>Cognitive neuroscientist. Eight years at the Harwick Institute for Attention Research studying acoustic environments and sustained focus in knowledge workers before starting Aura.</p>
+  </div>
+  <div class="founder">
+    <h3>Marcus Webb — Co-founder, Head of Product</h3>
+    <p>Hardware engineer. Previously led audio product development at a major consumer electronics firm. Believes a tool you have to fight is a failed tool.</p>
+  </div>
+</section>
+
+<section id="press">
+  <h2>Newsroom</h2>
+  <div class="press">
+    <p class="date">September 2026</p>
+    <h3>Aura passes 35,000 customers — buyer profile released</h3>
+    <p>The company shared milestone figures alongside a customer survey: 74% of Aura Pro buyers identify as knowledge workers (writers, engineers, analysts, designers, or researchers), and 61% report using their headphones for more than five hours a day during work sessions. Repeat purchase rate stands at 19%.</p>
+  </div>
+  <div class="press">
+    <p class="date">May 2026</p>
+    <h3>Harwick Institute publishes independent focus study</h3>
+    <p>In an eight-week study of 112 knowledge workers in open-plan offices, participants using Aura Pro with adaptive ANC completed focused work tasks 27% faster than a control group using fixed-ANC headphones from two leading competitors. Self-reported deep-work session length increased by an average of 34 minutes per day. The study was funded in part by Aura.</p>
+  </div>
+  <div class="press">
+    <p class="date">January 2026</p>
+    <h3>Aura Pro named Gear of the Year by WorkTools Magazine</h3>
+    <p>The Pro was recognized for "doing the one thing productivity headphones promise and almost never deliver: actually improving the quality of attention, not just the quantity of quiet." The magazine noted the Focus Score as the feature most cited by readers in nominations.</p>
+  </div>
+  <div class="press">
+    <p class="date">March 2023</p>
+    <h3>Aura launches: headphones built for deep work</h3>
+    <p>"We're bringing 40 hours of battery and best-in-class noise cancellation to everyone who needs to focus," said co-founder Marcus Webb at launch. "Commuters, students, remote workers — Aura works for all of them." The Pro debuted at $279.</p>
+  </div>
+</section>
+
+<footer>Aura Inc. — Austin, TX. This is a fictional company created for instructional use.</footer>
+
+</body>
+</html>

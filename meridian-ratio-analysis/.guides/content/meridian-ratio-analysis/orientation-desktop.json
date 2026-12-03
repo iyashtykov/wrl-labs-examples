@@ -1,0 +1,16 @@
+{
+  "id" : "orientation-desktop",
+  "title" : "Your desktop",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "card",
+    "chapter" : "orientation",
+    "prototype_id" : "io.orientation-desktop",
+    "leak_class" : "L0",
+    "type" : "orientation-opener",
+    "channel" : "aside",
+    "vehicle" : "aside-orientation",
+    "beat" : "brief",
+    "order" : 2
+  }
+}

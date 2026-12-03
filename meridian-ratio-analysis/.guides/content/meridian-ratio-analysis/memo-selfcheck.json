@@ -1,0 +1,16 @@
+{
+  "id" : "memo-selfcheck",
+  "title" : "Before you send it",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "card",
+    "chapter" : "standards",
+    "prototype_id" : "io.memo-selfcheck",
+    "leak_class" : "L0",
+    "type" : "self-check",
+    "channel" : "aside",
+    "vehicle" : "aside-method-card",
+    "beat" : "memo",
+    "order" : 2
+  }
+}

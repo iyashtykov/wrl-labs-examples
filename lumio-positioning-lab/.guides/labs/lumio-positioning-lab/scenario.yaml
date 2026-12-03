@@ -1,0 +1,735 @@
+scenario: lumio-positioning-lab
+version: 1.0.0
+title: The Lumio Positioning Brief
+plugins:
+  browser: 1
+  coach: 1
+  desktop: 1
+  engine: 1
+  grading: 1
+  guide: 1
+  mail: 1
+  notes: 1
+  overview: 1
+  workbench: 1
+clock:
+  world:
+    starts_at: 2026-09-13T08:10:00-05:00
+    runs: active_session
+    rate: 1
+config:
+  grading:
+    vectors:
+      deliverables: { weight: 19 }
+      technical: { weight: 24 }
+      core_concepts: { weight: 52 }
+      professionalism: { weight: 5 }
+    judges:
+      - criteria:
+          - value_prop_concise
+        question: "Send your positioning statement, value proposition, differentiation rationale and pressure-test notes."
+        instructions: "The student played a junior strategist at Northwood Creative writing positioning for Lumio, a tunable-lighting brand, for its co-founder Theo Brandt. Lumio's rivals are Chroma (colour and effects), Halo (works with every smart-home ecosystem) and Vantage (architectural installs). The final version is the Workbench. Give each criterion the level whose condition the work matches; partial covers only the cases its condition names and is not a safe middle."
+        answer: |-
+          ## Final version (Workbench)
+
+          {{ workbench.document() }}
+      - criteria:
+          - evidence_of_iteration
+        question: "Send your positioning statement, value proposition, differentiation rationale and pressure-test notes."
+        instructions: "The student played a junior strategist at Northwood Creative writing positioning for Lumio, a tunable-lighting brand, for its co-founder Theo Brandt. Lumio's rivals are Chroma (colour and effects), Halo (works with every smart-home ecosystem) and Vantage (architectural installs). The final version is the Workbench; its versions show what changed and when. Give each criterion the level whose condition the work matches; partial covers only the cases its condition names and is not a safe middle."
+        answer: |-
+          ## Final version (Workbench)
+
+          {{ workbench.document() }}
+
+          ## Evidence captures ([unverified] = text not found on the cited page; [typed] = typed by the student, not captured from a source)
+
+          {{ notes.captures() }}
+
+          ## Workbench versions
+
+          {{ workbench.history() }}
+      - criteria:
+          - target_grounded
+          - pod_survives_competitor_test
+          - rtb_specific
+        question: "Send your positioning statement, value proposition, differentiation rationale and pressure-test notes."
+        instructions: "The student played a junior strategist at Northwood Creative writing positioning for Lumio, a tunable-lighting brand, for its co-founder Theo Brandt. Lumio's rivals are Chroma (colour and effects), Halo (works with every smart-home ecosystem) and Vantage (architectural installs). The final version is the Workbench. Give each criterion the level whose condition the work matches; partial covers only the cases its condition names and is not a safe middle."
+        answer: |-
+          ## Final version, with the captures each field cites
+
+          {{ workbench.citedDocument() }}
+
+          ## Evidence captures ([unverified] = text not found on the cited page; [typed] = typed by the student, not captured from a source)
+
+          {{ notes.captures() }}
+
+          ## Pages opened
+
+          {{ browser.pagesOpened() }}
+  desktop:
+    apps:
+      - app: mail
+        label: Mail
+      - app: browser
+        label: Browser
+      - app: notes
+        label: Notes
+      - app: workbench
+        label: Workbench
+    completion:
+      heading: Your positioning is on its way to Theo.
+      subtext: Your final email, evidence trail, and critique transcript are saved. The rubric grader will evaluate them and issue your badge.
+      earned_heading: You've earned your first Brand Strategy badge.
+      not_earned_heading: Your positioning is with Theo.
+    steps:
+      - done: tasks.orientation_dismissed
+        tip: Read the Lab Guide's opening cards, then close it to get to your desk.
+        tools:
+          - mail
+      - done: tasks.commit_sent
+        criteria:
+          - gut_read_sent
+        tip: Reply to Theo with your gut read before you open Lumio's site. A sentence or two is enough.
+        tools:
+          - mail
+      - done: milestones.hunt_complete
+        tip: "Test your gut read against the site: the reviews, the Science page and the Press section. Save what you find to Notes."
+        tools:
+          - browser
+          - notes
+      - done: tasks.method_opened
+        tip: Open the positioning framework in the agency's reference folder in Browser before you draft anything.
+        tools:
+          - browser
+      - done: milestones.framework_complete
+        criteria:
+          - framework_completeness
+          - target_grounded
+          - pod_survives_competitor_test
+          - rtb_specific
+          - no_unsupported_claims
+        tip: Fill every slot of the framework in Workbench, each one backed by something you saved.
+        tools:
+          - workbench
+          - browser
+          - notes
+      - done: milestones.deliverable_complete
+        criteria:
+          - value_prop_concise
+        tip: Turn the framework into the sentence a customer would actually read.
+        tools:
+          - workbench
+      - done: tasks.submitted
+        criteria:
+          - evidence_of_iteration
+        tip: Run the three pressure-test checks, then send it to Theo from Workbench.
+        tools:
+          - workbench
+          - mail
+  browser:
+    sites:
+      lumio:
+        host: lumio.example
+        pages:
+          - path: /
+            file: sites/lumio/index.html
+            anchor: home
+            title: Lumio — tunable lighting
+          - path: /product
+            file: sites/lumio/index.html
+            anchor: product
+            title: Products
+          - path: /science
+            file: sites/lumio/index.html
+            anchor: science
+            title: The Science
+          - path: /reviews
+            file: sites/lumio/index.html
+            anchor: reviews
+            title: Reviews
+          - path: /about
+            file: sites/lumio/index.html
+            anchor: about
+            title: About
+          - path: /press
+            file: sites/lumio/index.html
+            anchor: press
+            title: Press & recognition
+      playbook:
+        host: northwood.example
+        pages:
+          - path: /
+            file: sites/handbook/index.html
+            title: Northwood Creative — reference
+          - path: /positioning-framework
+            file: sites/handbook/positioning-framework.html
+            title: How we write a positioning statement here
+            leak_class: L1
+          - path: /competitive-landscape
+            file: sites/handbook/competitive-landscape.html
+            title: "Competitive snapshot — Chroma, Halo, Vantage"
+          - path: /brand-basics
+            file: sites/handbook/brand-basics.html
+            title: Lumio — brand basics
+          - path: /prior-work/fieldledger
+            file: sites/handbook/fieldledger.html
+            title: Fieldledger — positioning statement (approved)
+            leak_class: L2
+            published: false
+          - path: /prior-work/fieldledger-faded
+            file: sites/handbook/fieldledger-faded.html
+            title: "Fieldledger — draft, reasoning removed"
+            leak_class: L2
+            published: false
+      chroma:
+        host: chroma.example
+        pages:
+          - path: /
+            file: sites/chroma/index.html
+            title: Chroma — color and effects for your setup
+      halo:
+        host: halo.example
+        pages:
+          - path: /
+            file: sites/halo/index.html
+            title: Halo — the smart-home light that works with everything
+      vantage:
+        host: vantage.example
+        pages:
+          - path: /
+            file: sites/vantage/index.html
+            title: Vantage — architectural lighting
+  notes:
+    tags:
+      - key: who-buys
+        label: Who buys
+      - key: what-changes-for-them
+        label: What changes for them
+      - key: what-proves-it
+        label: What proves it
+      - key: what-we-sound-like-now
+        label: What we sound like now
+  overview:
+    subject: Marketing · Brand Strategy
+    kind: Positioning lab
+    minutes: 28
+    level: Intermediate
+    skills:
+      - Evidence retrieval
+      - Constraint-setting prompts
+      - Iterative critique
+      - Positioning judgment
+  workbench:
+    template: templates/positioning-workbench.yaml
+    submit_when: milestones.hunt_complete.reached
+    submit_locked_message: "Not yet: test your gut read against Lumio's site first. Open the reviews and the Science page and save what you find to Notes, then send it to Theo."
+effects:
+  - "on": overview.begun
+    do:
+      - guide.showOpener: {}
+  - "on": attempt.started
+    do:
+      - mail.deliver:
+          message_id: the-ask
+          thread_id: th.lumio-positioning
+          from: theo-brandt
+          from_label: Theo Brandt
+          subject: "Positioning help — urgent, tomorrow's launch review"
+          body: text/mail/the-ask.md
+      - desktop.setObjective:
+          text: "Write a positioning statement and a customer-facing value proposition for Lumio, grounded in evidence you find on their site. Send it to Theo."
+      - guide.reveal:
+          item:
+            card_id: orientation-where
+      - guide.reveal:
+          item:
+            card_id: orientation-desktop
+      - guide.reveal:
+          item:
+            card_id: orientation-reference
+      - guide.reveal:
+          item:
+            page_id: how-we-position
+  - "on": tasks.orientation_dismissed.done
+    do:
+      - desktop.setObjective:
+          text: Reply to Theo with your gut read before you open the site.
+      - mail.deliver:
+          message_id: commit
+          thread_id: th.lumio-positioning
+          from: theo-brandt
+          from_label: Theo Brandt
+          subject: "Re: Positioning help"
+          body: text/mail/commit.md
+  - "on": tasks.commit_sent.done
+    do:
+      - desktop.setObjective:
+          text: "Test your gut read against Lumio's site: read the reviews, the Science page and the Press section, and save what you find to Notes."
+      - browser.publish:
+          site: playbook
+          path: /prior-work/fieldledger
+      - browser.publish:
+          site: playbook
+          path: /prior-work/fieldledger-faded
+  - "on": milestones.hunt_complete
+    do:
+      - desktop.setObjective:
+          text: "Evidence gathered. Build the positioning in the Workbench — the agency's reference folder, including the framework and the competitive snapshot, is in Browser too, under Northwood."
+      - guide.reveal:
+          item:
+            page_id: definitions
+      - guide.reveal:
+          item:
+            card_id: key-test
+  - "on": browser.pageOpened
+    when: |
+      milestones.hunt_complete.reached && (event.site == 'playbook' && event.path == '/positioning-framework')
+    do:
+      - desktop.setObjective:
+          text: Framework read. The competitive snapshot and brand basics are in the same reference folder.
+  - "on": milestones.framework_complete
+    do:
+      - desktop.setObjective:
+          text: Framework filled. Now write the sentence a customer would actually read.
+  - "on": milestones.deliverable_complete
+    do:
+      - desktop.setObjective:
+          text: Run the three pressure-test checks before you send it.
+      - mail.deliver:
+          message_id: theo-expectations
+          thread_id: th.lumio-positioning
+          from: theo-brandt
+          from_label: Theo Brandt
+          subject: Before you send
+          body: text/mail/theo-expectations.md
+  - "on": tasks.submitted.done
+    do:
+      - mail.deliver:
+          thread_id: th.lumio-positioning
+          from: theo-brandt
+          from_label: Theo Brandt
+          subject: "Re: Positioning help — got it"
+          body: Reading it now. Thanks for turning this fast.
+      - guide.reveal:
+          item:
+            page_id: principle
+      - guide.reveal:
+          item:
+            page_id: anchor
+      - guide.reveal:
+          item:
+            page_id: reflection
+  - "on": workbench.submitted
+    do:
+      - attempt.close:
+          reason: CLOSE_REASON_SUBMITTED
+  - "on": tasks.mail_wait_th_lumio_positioning.done
+    do:
+      - desktop.notify:
+          level: NOTIFICATION_LEVEL_INFO
+          title: Theo Brandt is waiting
+          body: Theo Brandt is waiting on a reply.
+          deeplink:
+            app: mail
+  - "on": tasks.capture_nudge.done
+    do:
+      - coach.hint:
+          text: Findings on the sites you visit belong in your notebook — nothing is captured yet.
+  - "on": timers.help_rung_1_idle_from_start
+    when: tasks.commit_sent.done && !milestones.hunt_complete.reached
+    do:
+      - coach.hint:
+          text: "Every fact this needs is already on Lumio's own site — the Science and Reviews pages carry the most. This step is waiting on at least one item in Notes and a page opened in Browser, not on the Workbench yet."
+  - "on": timers.help_rung_1_idle
+    when: tasks.commit_sent.done && !milestones.hunt_complete.reached
+    do:
+      - coach.hint:
+          text: "Every fact this needs is already on Lumio's own site — the Science and Reviews pages carry the most. This step is waiting on at least one item in Notes and a page opened in Browser, not on the Workbench yet."
+  - "on": timers.help_rung_2_idle_from_start
+    when: milestones.hunt_complete.reached && !milestones.framework_complete.reached
+    do:
+      - coach.hint:
+          text: "If nothing's moving: this step is waiting on the Workbench's five framework fields — Target, Need, Category, Point of difference, Reason to believe — not on Notes or Browser. Open Workbench and fill those next."
+  - "on": timers.help_rung_2_idle
+    when: milestones.hunt_complete.reached && !milestones.framework_complete.reached
+    do:
+      - coach.hint:
+          text: "If nothing's moving: this step is waiting on the Workbench's five framework fields — Target, Need, Category, Point of difference, Reason to believe — not on Notes or Browser. Open Workbench and fill those next."
+tasks:
+  orientation_dismissed:
+    label: Read the brief
+    "on": guide.openerDismissed
+  commit_sent:
+    label: Give your gut read
+    "on": mail.sent
+    when: |
+      event.message.thread_id == 'th.lumio-positioning' && tasks.orientation_dismissed.done
+  site_before_commit:
+    "on": browser.pageOpened
+    when: |
+      event.site == 'lumio' && !tasks.commit_sent.done
+  reviews_opened:
+    "on": browser.pageOpened
+    when: |
+      (event.site == 'lumio' && event.path == '/reviews')
+  science_opened:
+    "on": browser.pageOpened
+    when: |
+      (event.site == 'lumio' && event.path == '/science')
+  evidence_captured:
+    "on": notes.captured
+    when: "!event.capture.typed"
+  method_opened:
+    label: The positioning framework
+    "on": browser.pageOpened
+    when: |
+      event.site == 'playbook' && event.path == '/positioning-framework'
+  submitted:
+    label: Send it
+    "on": workbench.submitted
+  mail_wait_th_lumio_positioning_replied:
+    "on": mail.sent
+    when: event.message.thread_id == 'th.lumio-positioning'
+  mail_wait_th_lumio_positioning:
+    "on": timer.fired
+    when: |
+      event.name in ['mail_wait_th_lumio_positioning_1', 'mail_wait_th_lumio_positioning_2', 'mail_wait_th_lumio_positioning_3', 'mail_wait_th_lumio_positioning_4'] && tasks.orientation_dismissed.done && state.mail.threads.exists(t, t.thread_id == 'th.lumio-positioning' && size(t.messages) > 0 && t.messages[size(t.messages) - 1].author != holodeck.plugin.mail.v1.Author.AUTHOR_LEARNER)
+  capture_nudge:
+    "on": timer.fired
+    when: |
+      event.name in ['capture_nudge_hunt', 'capture_nudge_build'] && size(state.notes.captures.filter(c, !c.typed)) == 0
+milestones:
+  hunt_complete:
+    label: Find the evidence
+    when: |
+      tasks.reviews_opened.done && tasks.science_opened.done && tasks.evidence_captured.done && tasks.commit_sent.done
+  framework_complete:
+    label: Fill the framework
+    when: |
+      workbench.sectionFilled('framework') && tasks.method_opened.done
+  deliverable_complete:
+    label: Write it for a customer
+    when: |
+      workbench.sectionFilled('deliverable') && milestones.framework_complete.reached
+timers:
+  fieldledger_available:
+    clock: world
+    start: tasks.commit_sent.done
+    after: 30s
+    fire:
+      - desktop.notify:
+          level: NOTIFICATION_LEVEL_INFO
+          title: "New page: Fieldledger — positioning statement (approved)"
+          deeplink:
+            app: browser
+            target: page:playbook/prior-work/fieldledger
+      - guide.reveal:
+          item:
+            page_id: fieldledger-approved
+      - guide.reveal:
+          item:
+            page_id: fieldledger-faded
+  nadia_checks:
+    clock: world
+    start: milestones.framework_complete
+    after: 20s
+    fire:
+      - mail.deliver:
+          message_id: nadia-checks
+          thread_id: th.lumio-positioning
+          from: nadia-okonjo
+          from_label: Dr. Nadia Okonjo
+          subject: "Re: Positioning help — sources"
+          body: text/mail/nadia-checks.md
+  deadline_nudge:
+    clock: world
+    start: attempt.started
+    after: 29m
+    cancel: tasks.submitted.done
+    fire:
+      - desktop.notify:
+          level: NOTIFICATION_LEVEL_WARNING
+          title: ""
+          body: Theo needs this before tomorrow's review.
+  mail_wait_th_lumio_positioning_1:
+    clock: world
+    start: attempt.started
+    after: 3m
+    cancel: tasks.mail_wait_th_lumio_positioning_replied.done
+  mail_wait_th_lumio_positioning_2:
+    clock: world
+    start: tasks.orientation_dismissed.done
+    after: 3m
+    cancel: tasks.mail_wait_th_lumio_positioning_replied.done
+  mail_wait_th_lumio_positioning_3:
+    clock: world
+    start: timers.nadia_checks
+    after: 3m
+    cancel: tasks.mail_wait_th_lumio_positioning_replied.done
+  mail_wait_th_lumio_positioning_4:
+    clock: world
+    start: milestones.deliverable_complete
+    after: 3m
+    cancel: tasks.mail_wait_th_lumio_positioning_replied.done
+  capture_nudge_hunt:
+    clock: world
+    start: tasks.commit_sent.done
+    after: 4m
+    cancel: tasks.evidence_captured.done
+  capture_nudge_build:
+    clock: world
+    start: tasks.method_opened.done
+    after: 4m
+    cancel: tasks.evidence_captured.done
+  help_rung_1_idle_from_start:
+    clock: world
+    start: tasks.commit_sent.done
+    after: 4m
+    cancel: workbench.fieldSet
+  help_rung_1_idle:
+    clock: world
+    start: workbench.fieldSet
+    after: 4m
+  help_rung_2_idle_from_start:
+    clock: world
+    start: attempt.started
+    after: 5m
+    cancel: browser.pageOpened
+  help_rung_2_idle:
+    clock: world
+    start: browser.pageOpened
+    after: 5m
+rubric:
+  gut_read_sent:
+    title: A gut read was recorded before the site was opened
+    vector: professionalism
+    points: 5
+    check: tasks.commit_sent.done && !tasks.site_before_commit.done
+  framework_completeness:
+    title: All five framework slots are filled with substantive content
+    vector: deliverables
+    points: 10
+    check: |
+      workbench.sectionFilled('framework')
+  target_grounded:
+    title: Target reflects the pattern the evidence supports
+    vector: core_concepts
+    points: 19
+    judge: llm
+    description: Target reflects the pattern the evidence supports
+    levels:
+      met:
+        condition: "Either the target is the group the repeating pattern describes (people whose working or waking hours drive their day: remote workers, shift workers, people working late) and the work states facts of that pattern in words (how many reviews describe it, or the press figures); or the target is a different group, the work names the larger pattern and says why it chose otherwise, and states facts from Lumio's site that support its own group. A fact from Lumio's site is a figure from it, a named review and what it says, or how many reviews say something; a review is as good a fact as a figure."
+      partial:
+        points: 10
+        condition: "The target is the pattern's group but the work states none of the pattern's facts in words (a cited capture alone does not count); or the target is a different group backed by facts of its own other than the six feature-asking reviews, but the work never mentions the larger pattern."
+      not_met:
+        condition: "No target, 'everyone', a description of what a target is rather than a group, a target with no fact from Lumio's site stated in the work behind it, or a group that rests only on the six feature-asking reviews (Jaxon B., Mikey V., Dana S., Omar H., Cody L., Carla J.) while the larger pattern goes unmentioned. Reviews about what changed for the reviewer, such as Ben A.'s or Sam D.'s, are not feature-asking reviews."
+    examples:
+      - answer: "Target: people who work late from home. 68% of buyers work from home three or more days a week, and most of the reviews describe evenings and afternoons changing."
+        result: met
+        rule: "The pattern's group with its facts in words is met; the work does not have to rebut the feature-asking reviews."
+      - answer: "Target: home-office workers who want healthier light."
+        result: partial
+        rule: "The right group with no fact of the pattern written in the work is partial, even when a capture is cited."
+      - answer: "Target: design-conscious homeowners; the Arc made Dwelling Magazine's Design 50, cited for its restraint."
+        result: partial
+        rule: "A different group backed by a fact of its own, with the larger pattern never mentioned, is partial."
+      - answer: "Target: smart-home owners who want one system for every room, because Dana S. and Omar H. complain about missing Alexa and HomeKit."
+        result: not_met
+        rule: "A group that rests only on the feature-asking reviews is not_met."
+      - answer: "Target: gamers who want their room to match their setup."
+        result: not_met
+        rule: "A group with no fact from Lumio's site behind it is not_met."
+    key_points:
+      - "11 of the 17 published reviews describe a concrete change in a daily routine tied to work hours, energy or sleep — a wall that used to hit at 2 PM now hitting closer to 4, a nightly 90-minute gap between closing the laptop and falling asleep closing to nothing, a measured 15% rise in afternoon billable output, a rotating-shift nurse's first real fix for daytime sleep — the most common theme by a wide margin over any other, and none of the eleven asks for a feature"
+      - "\"Lumio passes 40,000 customers\" (June 2025): alongside the milestone, the company shared that 68% of buyers work from home at least three days a week, 71% use their light more than six hours a day, and repeat purchase rate stands at 22%"
+    misconceptions:
+      - "6 of the 17 reviews, each rated 2-4 stars, loudly name a specific missing or wanted feature — no game/music sync, no Alexa routines, no HomeKit, \"not built for a battlestation,\" a streaming background that's \"too tasteful,\" overkill for a nursery — every one of them product-shaped, actionable-sounding, and easy to mistake for the dominant pattern precisely because it's specific"
+      - "The lab's trap, the obvious answer: Lead with color range and app control — matching Lumio's own home page — and point at the specific features customers are asking for (game sync, Alexa routines, HomeKit, a better streaming look) as proof of what the market wants, chasing feature parity with Chroma and Halo."
+  pod_survives_competitor_test:
+    title: Point of difference survives the competitor test
+    vector: core_concepts
+    points: 19
+    judge: llm
+    levels:
+      met:
+        condition: "The point of difference is a claim none of Chroma, Halo and Vantage leads with, and the work sets it against at least one of them by name, saying why that rival cannot lead with it."
+      partial:
+        points: 10
+        condition: "A claim none of the three leads with, but the work never sets it against a rival by name, or names a rival only to say Lumio does it better without saying why that rival cannot lead with it."
+      not_met:
+        condition: "No point of difference, or a claim one of the rivals already leads with: colour range, effects or app control (Chroma), working with smart-home ecosystems (Halo), premium design or installation (Vantage), however much better Lumio is said to be at it."
+    examples:
+      - answer: "Point of difference: light that follows the owner's own day without being touched. Halo's lead is working with every ecosystem and Chroma's is effects; a schedule tied to someone's working hours is neither, and leading with it would pull either away from the ground it already wins on."
+        result: met
+        rule: "A claim no rival leads with, set against a named rival with the reason it cannot follow, is met; one rival is enough."
+      - answer: "Point of difference: lighting that changes with your day."
+        result: partial
+        rule: "A claim no rival leads with but set against no rival by name is partial."
+      - answer: "Point of difference: more colours and smoother effects than Chroma."
+        result: not_met
+        rule: "Chroma's own lead, even claimed as better than Chroma, is not_met."
+    description: Point of difference survives the competitor test
+    key_points:
+      - "Chroma: ~$60 RGB gaming/party light. Positions on \"color and effects for setups and streaming\" — colour count, RGB effects, music sync, scene animations"
+      - "Halo: ~$90 mid-market smart light. Positions on \"the smart-home light that works with everything\" — Alexa, HomeKit, Google, whole-home scenes"
+      - "Vantage: $2,000+ architectural lighting, professionally installed. Positions on custom installs, premium materials, luxury/design-forward specification"
+      - "Every Lumio fixture runs a schedule tied to the owner's own day, not the clock on the wall — set once, then automatic: cool through the morning, neutral at midday, warm by evening"
+    misconceptions:
+      - "The lab's trap, the obvious answer: Lead with color range and app control — matching Lumio's own home page — and point at the specific features customers are asking for (game sync, Alexa routines, HomeKit, a better streaming look) as proof of what the market wants, chasing feature parity with Chroma and Halo."
+  rtb_specific:
+    title: "Reason to believe is a specific fact, not an adjective"
+    vector: core_concepts
+    points: 14
+    judge: llm
+    levels:
+      met:
+        condition: "The reason to believe names a source from Lumio's site and gives its figures: the Wexler study with its results, or the press figures. Mentioning that Lumio part-funded the study is not required and does not lower the level."
+      partial:
+        points: 7
+        condition: "The reason to believe names a real source but gives none of its figures (the study by name only), or rests on one or two named customer reviews and what they say."
+      not_met:
+        condition: "No reason to believe, a quality word ('innovative', 'seamless'), or an appeal with no named source ('customers love it', 'research shows')."
+    examples:
+      - answer: "Reason to believe: 71% of buyers use their light six or more hours a day, and 22% come back to buy another."
+        result: met
+        rule: "A source from the site with its figures is met."
+      - answer: "Reason to believe: the Wexler University Sleep Lab tested Lumio with remote workers."
+        result: partial
+        rule: "A named study without its figures is partial."
+      - answer: "Reason to believe: reviewers say it changed their evenings."
+        result: not_met
+        rule: "Reviews in general, with no named reviewer and nothing specific, is a vague appeal: not_met."
+    description: "Reason to believe is a specific fact, not an adjective"
+    key_points:
+      - "\"Wexler University Sleep Lab publishes Lumio study results\" (Sept 2024): in a six-week study of 94 remote workers, participants using a Lumio tunable schedule fell asleep 31% faster on evenings they worked past 8 PM, compared to a control group on fixed-temperature lighting. Self-reported afternoon alertness improved on 4 of 5 measures. The study was funded in part by Lumio"
+    misconceptions:
+      - "The lab's trap, the obvious answer: Lead with color range and app control — matching Lumio's own home page — and point at the specific features customers are asking for (game sync, Alexa routines, HomeKit, a better streaming look) as proof of what the market wants, chasing feature parity with Chroma and Halo."
+  no_unsupported_claims:
+    title: Every factual claim traces to something you captured
+    vector: technical
+    points: 14
+    check: |
+      ['framework.target', 'framework.need', 'framework.category', 'framework.pod', 'framework.rtb', 'deliverable.rationale'].all(p, state.workbench.fields.exists(f, f.path == p && f.capture_ids.exists(id, state.notes.captures.exists(c, c.capture_id == id && !c.typed))))
+  value_prop_concise:
+    title: "Value proposition reads as customer language, 15 words or fewer"
+    vector: deliverables
+    points: 9
+    judge: llm
+    levels:
+      met:
+        condition: "15 words or fewer, in words a customer would say, and it carries the point of difference of the statement, stated outright or as the outcome the customer feels because of it."
+      partial:
+        points: 4
+        condition: "Carries the point of difference but in strategy language, or runs over 15 words. Only these two cases are partial."
+      not_met:
+        condition: "No value proposition, a description of what one should be, or a benefit that is not the point of difference: a generic one ('better light') or a rival's lead (colour range, app control, working with every ecosystem), whatever its length and wording."
+    examples:
+      - answer: "Still sharp at four. Asleep by eleven."
+        result: met
+        rule: "The outcome a customer feels from the schedule, in their words and under the limit, is met."
+      - answer: "Schedule-driven circadian lighting that optimises knowledge-worker energy across the day."
+        result: partial
+        rule: "Carries the point of difference in strategy language: partial."
+      - answer: "Every colour you can imagine, from one simple app."
+        result: not_met
+        rule: "A rival's lead is not_met, however customer-worded."
+    description: "Value proposition reads as customer language, 15 words or fewer"
+  evidence_of_iteration:
+    title: "The pressure test was run against this draft"
+    vector: technical
+    points: 10
+    judge: llm
+    description: "The four answers of the Workbench's pressure-test section (Competitor test, Evidence audit, Compression test, and What changed, and why), read against the draft and its Workbench versions. They are judged together as one criterion."
+    levels:
+      met:
+        condition: "The Competitor test names a rival and this point of difference, the Evidence audit names the fact behind this reason to believe, the Compression test talks about this value proposition's wording, and What changed, and why states a change the Workbench versions show, or keeps the draft for a reason taken from one of the other three answers."
+      partial:
+        points: 5
+        condition: "All four answers say the work was done, but at least one of the first three could be pasted under any draft ('it holds', 'short enough', 'the facts are real'), or What changed, and why claims a change the versions do not show, or keeps the draft with no reason taken from the other answers ('ran out of time')."
+      not_met:
+        condition: "One of the four answers is empty or says the work was not done yet ('will do', 'nothing yet', 'haven't looked'). An answer that claims the work was done, however thin, is partial, not this."
+    examples:
+      - answer: "Competitor test: Chroma could not lead with a day-tied schedule, its whole pitch is effects. Evidence audit: the 31% faster sleep onset comes from the Wexler press item. Compression test: cut 'circadian' from the value proposition. What changed, and why: the value proposition lost 'circadian'; the versions show the edit."
+        result: met
+        rule: "Answers about this draft and a change the versions show is met."
+      - answer: "Competitor test: tried all three, it holds. Evidence audit: the facts are from the site. Compression test: short enough. What changed, and why: no changes."
+        result: partial
+        rule: "Answers that could sit under any draft are partial, even when all four are filled."
+      - answer: "Competitor test: Halo can't claim a schedule. Evidence audit: will do after the review. Compression test: tightened 'always' out of it. What changed, and why: tightened the value proposition."
+        result: not_met
+        rule: "One answer not done yet ('will do') is not_met, even when the others are specific."
+badges:
+  - key: brand-positioning
+traces:
+  happy:
+    expect:
+      milestones:
+        - hunt_complete
+        - framework_complete
+        - deliverable_complete
+      tasks:
+        - orientation_dismissed
+        - commit_sent
+        - mail_wait_th_lumio_positioning_replied
+        - reviews_opened
+        - science_opened
+        - evidence_captured
+        - method_opened
+        - submitted
+      points: 100
+  trap-fallen:
+    expect:
+      milestones:
+        - hunt_complete
+      tasks:
+        - orientation_dismissed
+        - commit_sent
+        - mail_wait_th_lumio_positioning_replied
+        - reviews_opened
+        - science_opened
+        - evidence_captured
+        - submitted
+      points: 19
+  site-first:
+    expect:
+      milestones:
+        - hunt_complete
+        - framework_complete
+        - deliverable_complete
+      tasks:
+        - orientation_dismissed
+        - site_before_commit
+        - commit_sent
+        - mail_wait_th_lumio_positioning_replied
+        - reviews_opened
+        - science_opened
+        - evidence_captured
+        - method_opened
+        - submitted
+      points: 95
+  early-submit:
+    expect:
+      milestones: []
+      tasks:
+        - orientation_dismissed
+        - commit_sent
+        - mail_wait_th_lumio_positioning_replied
+        - reviews_opened
+  parity:
+    expect:
+      milestones:
+        - hunt_complete
+        - framework_complete
+        - deliverable_complete
+      tasks:
+        - orientation_dismissed
+        - commit_sent
+        - mail_wait_th_lumio_positioning_replied
+        - reviews_opened
+        - science_opened
+        - evidence_captured
+        - method_opened
+        - submitted

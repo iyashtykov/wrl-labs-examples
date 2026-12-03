@@ -1,0 +1,16 @@
+{
+  "id" : "challenge-not-agreement",
+  "title" : "Don't ask the Assistant to agree",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "card",
+    "chapter" : "method",
+    "prototype_id" : "io.challenge-not-agreement",
+    "leak_class" : "L0",
+    "type" : "critique-protocol",
+    "channel" : "aside",
+    "vehicle" : "aside-method-card",
+    "beat" : "challenge",
+    "order" : 1
+  }
+}

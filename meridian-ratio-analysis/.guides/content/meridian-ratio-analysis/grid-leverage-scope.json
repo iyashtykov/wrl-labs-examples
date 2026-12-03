@@ -1,0 +1,16 @@
+{
+  "id" : "grid-leverage-scope",
+  "title" : "Two different leverage ratios",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "card",
+    "chapter" : "glossary",
+    "prototype_id" : "io.grid-leverage-scope",
+    "leak_class" : "L0",
+    "type" : "definition",
+    "channel" : "aside",
+    "vehicle" : "aside-method-card",
+    "beat" : "grid",
+    "order" : 1
+  }
+}

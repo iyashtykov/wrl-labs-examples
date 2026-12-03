@@ -1,0 +1,6 @@
+{"command": {"overviewBegin": {}}}
+{"command": {"workbenchSubmit": {}}, "expectRejected": "submit_locked"}
+{"command": {"guideDismissOpener": {}}}
+{"command": {"mailReply": {"threadId": "th.lumio-positioning", "body": "My gut says remote workers whose hours drift, not gamers."}}}
+{"command": {"browserOpenPage": {"site": "lumio", "path": "/reviews"}}}
+{"command": {"workbenchSubmit": {}}, "expectRejected": "submit_locked"}

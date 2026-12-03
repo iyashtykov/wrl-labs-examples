@@ -1,0 +1,14 @@
+{
+  "id" : "how-we-position",
+  "title" : "How we write a positioning statement here",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "page",
+    "chapter" : "framework",
+    "prototype_id" : "io.how-we-position",
+    "leak_class" : "L1",
+    "type" : "framework-intro",
+    "channel" : "world",
+    "vehicle" : "doc-handbook"
+  }
+}

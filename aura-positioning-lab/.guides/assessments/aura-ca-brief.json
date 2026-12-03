@@ -1,0 +1,20 @@
+{
+  "type": "llm-free-text-auto",
+  "taskId": "aura-ca-brief",
+  "source": {
+    "name": "What are you delivering?",
+    "showName": true,
+    "instructions": "In your own words, what is Marcus asking you to deliver — and what's the one rule you have to follow? Two or three sentences are plenty.",
+    "guidance": "Reread the paragraph of Marcus's email that names the deliverable, and the one that starts \"The catch\".",
+    "showGuidanceAfterResponseOption": { "type": "Attempts", "passedFrom": 2 },
+    "points": 4,
+    "maxAttemptsCount": 0,
+    "arePartialPointsAllowed": true,
+    "rubrics": [
+      { "id": "1", "title": "A positioning statement", "description": "Mentions a positioning statement. Naming it is enough; a tagline, slogan, ad or campaign does not count.", "points": 1 },
+      { "id": "2", "title": "A value proposition", "description": "Mentions a value proposition, or a customer-facing sentence or promise. Naming it is enough.", "points": 1 },
+      { "id": "3", "title": "A rationale for why it's different", "description": "Mentions a rationale, reason or explanation for why the positioning sets Aura apart from competitors. Naming it is enough.", "points": 1 },
+      { "id": "4", "title": "The no-invention rule", "description": "Says claims must come from or trace back to Aura's site, or that nothing can be invented or made up.", "points": 1 }
+    ]
+  }
+}

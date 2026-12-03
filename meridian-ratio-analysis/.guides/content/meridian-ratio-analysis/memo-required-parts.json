@@ -1,0 +1,16 @@
+{
+  "id" : "memo-required-parts",
+  "title" : "What the memo needs",
+  "contentType" : "markdown",
+  "lab" : {
+    "item" : "card",
+    "chapter" : "orientation",
+    "prototype_id" : "io.memo-required-parts",
+    "leak_class" : "L0",
+    "type" : "deliverable-spec",
+    "channel" : "aside",
+    "vehicle" : "aside-method-card",
+    "beat" : "memo",
+    "order" : 1
+  }
+}

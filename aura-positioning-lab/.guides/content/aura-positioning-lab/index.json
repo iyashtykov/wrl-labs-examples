@@ -1,0 +1,27 @@
+{
+  "id": "aura-positioning-lab",
+  "title": "Fix Aura's positioning",
+  "type": "chapter",
+  "order": [
+    "orientation-where",
+    "orientation-desktop",
+    "orientation-reference",
+    "about-this-lab",
+    "checkpoints",
+    "confirming-the-brief",
+    "what-to-produce",
+    "the-one-rule",
+    "framework-template",
+    "framework-elements",
+    "positioning-vs-value-prop",
+    "competitor-test",
+    "feature-or-position",
+    "adjective-or-fact",
+    "loudest-segment",
+    "competitive-snapshot",
+    "brand-basics",
+    "drafting-with-the-assistant",
+    "sending-to-marcus",
+    "self-check"
+  ]
+}

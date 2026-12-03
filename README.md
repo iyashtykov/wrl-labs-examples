@@ -20,14 +20,29 @@ lab), `brand-messaging` and `brand-launch`. No lab here awards the last two.
    Import the badges first: publishing a lab fails if it names a badge the course does not have.
 2. Labs with the **Assistant** (aura, meridian) need an LLM provider enabled in the course
    **LLMs** tab, otherwise the Assistant window says that no LLM providers are specified.
-3. Build the zips: `./make-zips.sh` → `dist/<lab>.zip`. It also checks that every badge a lab
-   names is in `badges/*.json`.
-4. Course → **Edit Assignments** → **Add Assignment** → **Import** → Source **Zip File** →
-   one zip per lab. Keep the name that is filled in from the zip name.
-5. Optional author check in the assignment's terminal:
+3. Create one assignment per lab. Each lab folder is the root of one assignment project: its
+   `.guides/labs/<lab>/` must end up at the project root. Import from Source **Git** does not
+   fit this repo, since it would put all three folders into one assignment. Pick one of:
+
+   **a) Clone one lab into an empty assignment.** Course → **Edit Assignments** →
+   **Add Assignment** → new empty assignment, open its terminal and copy the lab folder's
+   contents (not the folder itself, and not the repo's `.git`) into the project root:
+
+   ```bash
+   git clone --depth 1 https://github.com/iyashtykov/wrl-labs-examples /tmp/wrl
+   cp -a /tmp/wrl/lumio-positioning-lab/. ~/workspace/   # or aura-positioning-lab, meridian-ratio-analysis
+   rm -rf /tmp/wrl
+   ```
+
+   **b) Import a zip.** Build the zips: `./make-zips.sh` → `dist/<lab>.zip` (it also checks
+   that every badge a lab names is in `badges/*.json`). Course → **Edit Assignments** →
+   **Add Assignment** → **Import** → Source **Zip File** → one zip per lab; keep the name that
+   is filled in from the zip name. To zip one lab by hand, zip the folder's contents so that
+   `.guides/` is at the zip root: `cd lumio-positioning-lab && zip -qr ../lumio.zip .`
+4. Optional author check in the assignment's terminal:
    `codio-tools lab compile $(ls .guides/labs)` → `ok: true`. It also runs the traces in
    `traces/`.
-6. **Publish** each assignment. Students start a lab from the course page.
+5. **Publish** each assignment. Students start a lab from the course page.
 
 ## Layout of a lab
 
